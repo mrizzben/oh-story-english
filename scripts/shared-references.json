@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "name": "deslop-guide",
+      "source": "skills/story-deslop/references/deslop-guide.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/deslop-guide.md"
+      ]
+    },
+    {
+      "name": "deslop-signal-index",
+      "source": "skills/story-deslop/references/signal-index.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/signal-index.md"
+      ]
+    },
+    {
+      "name": "author-memory-reference",
+      "source": "skills/story-long-write/references/author-memory.md",
+      "targets": [
+        "skills/story-short-write/references/author-memory.md"
+      ]
+    },
+    {
+      "name": "prose-banned-words",
+      "source": "skills/story-deslop/references/banned-words.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/banned-words.md"
+      ]
+    },
+    {
+      "name": "long-flow-opening-plan",
+      "source": "skills/story-long-write/references/flow-opening-plan.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/flow-opening-plan.md"
+      ]
+    },
+    {
+      "name": "long-flow-outline",
+      "source": "skills/story-long-write/references/flow-outline.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/flow-outline.md"
+      ]
+    },
+    {
+      "name": "long-flow-drafting",
+      "source": "skills/story-long-write/references/flow-drafting.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/flow-drafting.md"
+      ]
+    },
+    {
+      "name": "long-benchmark-recall",
+      "source": "skills/story-long-write/references/benchmark-recall.md",
+      "targets": [
+        "skills/story-setup/references/agent-references/benchmark-recall.md"
+      ]
+    },
+    {
+      "name": "style-resolution",
+      "source": "skills/story-deslop/references/style-resolution.md",
+      "targets": [
+        "skills/story-review/references/style-resolution.md",
+        "skills/story-setup/references/agent-references/style-resolution.md"
+      ]
+    },
+    {
+      "name": "short-selling-point-protection",
+      "source": "skills/story-deslop/references/short-deslop.md",
+      "targets": [
+        "skills/story-review/references/short-deslop.md",
+        "skills/story-setup/references/agent-references/short-deslop.md"
+      ]
+    }
+  ],
+  "derived_groups": [],
+  "tree_groups": [
+    {
+      "name": "long-genre-styles",
+      "source": "skills/story-long-write/references/genre-styles",
+      "targets": [
+        "skills/story-setup/references/agent-references/genre-styles"
+      ],
+      "files": [
+        "epic-fantasy.md",
+        "progression-fantasy.md",
+        "urban-fantasy.md",
+        "science-fiction.md",
+        "post-apocalyptic.md",
+        "romantasy.md",
+        "contemporary-romance.md",
+        "dark-romance.md",
+        "mystery.md",
+        "thriller.md",
+        "horror.md",
+        "historical-fiction.md",
+        "young-adult.md",
+        "literary-fiction.md",
+        "general-long.md"
+      ]
+    }
+  ]
+}

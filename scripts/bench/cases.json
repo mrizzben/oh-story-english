@@ -1,0 +1,49 @@
+{
+  "_comment": "Benchmark cases. A fixture is a frozen book under BENCH_HOME/fixtures; chapters is how many chapters this case asks the writer to commit; when the author pauses to ask a question, follow_up answers with the recommended option until the chapter count is met or max_follow_ups runs out.",
+  "cases": [
+    {
+      "id": "smoke",
+      "fixture": "account-edits-ch21-raw",
+      "book_dir": "novels/My Hype Edits Broke the Internet",
+      "chapters": 0,
+      "turns": [
+        "/story-long-write"
+      ],
+      "follow_up": "",
+      "max_follow_ups": 0
+    },
+    {
+      "id": "mid-daily",
+      "fixture": "account-edits-ch21",
+      "book_dir": "novels/My Hype Edits Broke the Internet",
+      "chapters": 3,
+      "turns": [
+        "/story-long-write daily update, 3 chapters"
+      ],
+      "follow_up": "Go with your recommended option, then keep writing until this batch is complete.",
+      "max_follow_ups": 4
+    },
+    {
+      "id": "open-fantasy",
+      "fixture": "fantasy-ch0",
+      "book_dir": "novels/Herb Garden Hand - I Hear Spirit Herbs",
+      "chapters": 3,
+      "turns": [
+        "/story-long-write write chapter 1"
+      ],
+      "follow_up": "Go with your recommended option, then continue to the next chapter.",
+      "max_follow_ups": 5
+    },
+    {
+      "id": "open-romance",
+      "fixture": "romance-ch0",
+      "book_dir": "novels/Stand-In Bride - I Ran the Estate by the Ledgers",
+      "chapters": 3,
+      "turns": [
+        "/story-long-write write chapter 1"
+      ],
+      "follow_up": "Go with your recommended option, then continue to the next chapter.",
+      "max_follow_ups": 5
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "oh-story-english-skills",
+  "owner": {
+    "name": "zenstory-ai"
+  },
+  "metadata": {
+    "description": "Agent skill pack for writing long-form and short-form fiction for English-market platforms: market scanning, deconstruction, outlining, drafting, continuity tracking, de-AI revision, and covers.",
+    "version": "0.14.0"
+  },
+  "plugins": [
+    {
+      "name": "oh-story-english",
+      "description": "Agent skill pack for fiction writers on English-market platforms: 14 skills covering market scanning, deconstruction, outlining, drafting, continuity tracking, de-AI revision, and cover generation.",
+      "source": "./",
+      "version": "0.14.0",
+      "category": "novel-writing"
+    }
+  ]
+}

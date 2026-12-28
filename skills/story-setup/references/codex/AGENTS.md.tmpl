@@ -1,0 +1,54 @@
+# {Project Name} — Story Writing Toolkit (Codex)
+
+## Skill Routing
+
+In Codex CLI, invoke skills through `$skill-name` or `/skills` first; natural language also triggers the matching skill.
+
+| Command / intent | Skill | Description |
+|------|-------|------|
+| `$story-long-write`, write long-form fiction | story-long-write | Long-form fiction writing (chapter by chapter) |
+| `$story-short-write`, write short fiction | story-short-write | Short-story writing (emotion-driven) |
+| `$story-long-analyze`, deconstruct a long work | story-long-analyze | Deep deconstruction of long fiction |
+| `$story-short-analyze`, deconstruct a short story | story-short-analyze | Short-story deconstruction and analysis |
+| `$story-long-scan`, scan the long-form market | story-long-scan | Long-fiction market and trend research |
+| `$story-short-scan`, scan the short-form market | story-short-scan | Short-story market and trend research |
+| `$story-deslop`, remove AI-writing patterns | story-deslop | Remove AI-writing tells |
+| `$story-cover`, create a cover | story-cover | Generate cover art |
+| `$story-publish`, prepare publishing metadata | story-publish | Publishing prep: organize and check platform book metadata |
+| `$story-review`, review | story-review | Multi-perspective adversarial review |
+| `$story-import`, import a story | story-import | Import an existing manuscript into the project structure |
+| `$story`, story toolbox | story | Toolbox router with automatic intent dispatch |
+| `$story-setup`, set up a writing project | story-setup | Environment setup and one-step deployment of hooks/agents/AGENTS.md |
+| `$browser-cdp` | browser-cdp | Browser CDP tool |
+
+## Project Layout
+
+- `deconstructions/` — deconstruction analysis output
+- `novels/{Book Title}/manuscript/` — long-form chapter prose
+- `short-stories/{Title}/draft.md` — short-story prose
+- `novels/{Book Title}/settings/` — character, world, and genre settings
+- `novels/{Book Title}/outline/` — volume outlines and chapter/range outlines
+- `novels/{Book Title}/tracking/` — `_tracking-state.json` is the single source of truth; generates the fixed 7-column `context.md`, chapter records, core character snapshots, foreshadowing list, and author/reader timelines
+- `novels/{Book Title}/benchmarks/` — benchmark analysis
+
+## Codex Project Conventions
+
+- Codex custom agents live in `.codex/agents/*.toml`; after trusting the project, start a new session. If it still reports `unknown agent_type`, use the skill's solo/direct fallback.
+- Codex hooks deploy to `.codex/hooks.json` and `.codex/hooks/`; the project `.codex/` layer must be trusted, and non-managed hooks must be reviewed and trusted in `/hooks` before they run.
+- An outline must exist before prose: long-form needs `outline/chapter-NNN.md` (or a range outline `outline/chapter-NNN-NNN.md`), short-form needs `section-outline.md`. Codex hooks enforce mechanical guards, but the skill flow itself must follow this rule too.
+
+## Working with the Author
+
+- Reply in the author's language, including progress notes while waiting for background assistants. Talk in plain story language (book, chapter, outline, setting); don't expose script names, field names, or status names; include the raw error when reporting a failure. Template blocks marked `<!-- author-report -->` are format references only: reply with the text inside them directly, without code fences.
+- When the author asks to remember, change, or forget a writing habit or preference (e.g. "Remember: this book uses single quotes for dialogue"), route through "Author Memory" in `story-long-write` / `story-short-write` based on the explicit type or the current book. A general habit with no active book defaults to the long-form entry; if it is book-specific and no book can be located, ask which book—don't require creating a book first. Write to `.story/author-memory/` in the relevant workspace or book directory; never store it in the coding tool's built-in memory. Carry out one-off requests directly; do not record them.
+- Never modify installed skill files (`SKILL.md`, `references/`, `scripts/`; redeploying with story-setup is the only exception). If a skill script reports an error, stop and tell the author the error and the command that was run; do not patch around it.
+
+## Context Recovery After Compaction
+
+Key writing context to restore:
+1. Current writing project title and progress
+2. The most recent character setting changes discussed
+3. Unfinished foreshadowing threads
+4. The current chapter's emotional/rhythmic target
+
+Long-form: read `novels/{Book Title}/tracking/context.md` first. Short-form: read `short-stories/{Title}/setting.md` and `short-stories/{Title}/section-outline.md` first.

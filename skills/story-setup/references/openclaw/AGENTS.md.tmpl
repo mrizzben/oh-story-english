@@ -1,0 +1,64 @@
+# {Project Name} — Story Writing Toolkit (OpenClaw)
+
+This project has the OpenClaw compatibility layer for oh-story skills deployed.
+
+## Skill Routing
+
+OpenClaw discovers `SKILL.md` from the project's `skills/` directory. Prefer OpenClaw's skills/slash-command entry; if the current client doesn't show direct commands, name the skill in natural language.
+
+| Command / intent | Skill | Description |
+|------|-------|------|
+| `/skill story-long-write`, long-form writing | story-long-write | Long-form fiction writing (chapter by chapter) |
+| `/skill story-short-write`, short-form writing | story-short-write | Short-story writing (emotion-driven) |
+| `/skill story-long-analyze`, long-form deconstruction | story-long-analyze | Deep deconstruction of long fiction |
+| `/skill story-short-analyze`, short-story deconstruction | story-short-analyze | Short-story deconstruction and analysis |
+| `/skill story-long-scan`, long-form market scan | story-long-scan | Long-fiction market and trend research |
+| `/skill story-short-scan`, short-form market scan | story-short-scan | Short-story market and trend research |
+| `/skill story-deslop`, remove AI-writing patterns | story-deslop | Remove AI-writing tells |
+| `/skill story-cover`, cover | story-cover | Cover prompt design; image generation needs `GPT_IMAGE_API_KEY` |
+| `/skill story-publish`, publishing metadata | story-publish | Publishing prep: organize and check platform book metadata; log a to-do when cover capability is unavailable |
+| `/skill story-review`, review | story-review | Multi-perspective review; current skills-only build defaults to solo/direct fallback |
+| `/skill story-import`, import | story-import | Import an existing manuscript into the project structure |
+| `/skill story`, story toolbox | story | Toolbox router with automatic intent dispatch |
+| `/skill story-setup`, set up a writing project | story-setup | Environment setup and multi-CLI configuration entry point |
+| `/skill browser-cdp` | browser-cdp | Browser CDP tool |
+
+## OpenClaw Compatibility Notes
+
+- The current skills-only build deploys only skills: `skills/*/SKILL.md` uses OpenClaw-compatible frontmatter (`name` / `description` on single lines, `metadata` as single-line JSON).
+- OpenClaw agents/hooks are not deployed yet: the outline guard before prose, commit reminders, and session/compact auto-injection are not hard blocks under OpenClaw; they run as soft constraints inside each skill.
+- OpenClaw snapshots eligible skills at session start; after deploying or updating, if they don't show up immediately, start a new OpenClaw session or wait for the skills watcher to refresh.
+- `story-cover` image generation needs `GPT_IMAGE_API_KEY` (OpenClaw may flag the missing env); designing cover prompts alone doesn't depend on that key.
+
+## Project Layout
+
+- `skills/` — OpenClaw workspace skills, containing the 14 oh-story skills
+- `deconstructions/` — deconstruction analysis output
+- `novels/{Book Title}/manuscript/` — long-form chapter prose
+- `short-stories/{Title}/draft.md` — short-story prose
+- `novels/{Book Title}/settings/` — character, world, and genre settings
+- `novels/{Book Title}/outline/` — volume outlines and chapter outlines
+- `novels/{Book Title}/tracking/` — `_tracking-state.json` is the single source of truth; generates the fixed 7-column `context.md`, chapter records, core character snapshots, foreshadowing list, and author/reader timelines
+- `novels/{Book Title}/benchmarks/` — benchmark analysis
+
+## Writing Constraints
+
+- An outline must exist before prose: long-form `outline/chapter-NNN.md` (or a range outline `outline/chapter-NNN-NNN.md`), short-form `section-outline.md`.
+- The current OpenClaw deployment has no hard hook interception; the writing skill flow itself must check the outline and never skip it.
+- **Run deslop after every chapter** (no hook will check for you): after prose is saved, in the same round follow the writing skill's deslop flow to review `review_required` mechanical patterns (the word list is only a context pointer, not a word-by-word ban); when node is available, run the writing skill's `scripts/check-ai-patterns.js --check --mode=auto --respect-skip --fail-on=review_required {prose file}`. For `review_required` hits, rewrite first; if genuinely needed, attach a short reason (long-form allows them with `--ack <rule>:<reason>`). When the author explicitly says "skip deslop for this chapter", add `<!-- deslop:skip -->` under the title line to skip.
+
+## Working with the Author
+
+- Reply in the author's language, including progress notes while waiting for background assistants. Talk in plain story language (book, chapter, outline, setting); don't expose script names, field names, or status names; include the raw error when reporting a failure. Template blocks marked `<!-- author-report -->` are format references only: reply with the text inside them directly, without code fences.
+- When the author asks to remember, change, or forget a writing habit or preference (e.g. "Remember: this book uses single quotes for dialogue"), route through "Author Memory" in `story-long-write` / `story-short-write` based on the explicit type or the current book. A general habit with no active book defaults to the long-form entry; if it is book-specific and no book can be located, ask which book—don't require creating a book first. Write to `.story/author-memory/` in the relevant workspace or book directory; never store it in the coding tool's built-in memory. Carry out one-off requests directly; do not record them.
+- Never modify installed skill files (`SKILL.md`, `references/`, `scripts/`; redeploying with story-setup is the only exception). If a skill script reports an error, stop and tell the author the error and the command that was run; do not patch around it.
+
+## Context Recovery After Compaction
+
+Key writing context to restore:
+1. Current writing project title and progress
+2. The most recent character setting changes discussed
+3. Unfinished foreshadowing threads
+4. The current chapter's emotional/rhythmic target
+
+Long-form: read `novels/{Book Title}/tracking/context.md` first. Short-form: read `short-stories/{Title}/setting.md` and `short-stories/{Title}/section-outline.md` first.

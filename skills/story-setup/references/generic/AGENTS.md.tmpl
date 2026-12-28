@@ -1,0 +1,58 @@
+# {Project Name} — Story Writing Toolkit (Generic Agent / Web AI)
+
+This project connects to oh-story skills through plain files: read `skills/*/SKILL.md` and load `skills/*/references/` as needed. Without native hooks or custom agents, writing checks run in the skill flow and specialist work uses the solo/direct fallback.
+
+## Skill Routing
+
+Prefer naming skills in natural language; if the platform supports custom commands, you can map the table below to commands.
+
+| Intent | Skill | Description |
+|------|-------|------|
+| long-form writing / start a book / continue | story-long-write | Long-form fiction writing (chapter by chapter) |
+| short-form writing | story-short-write | Short-story writing (emotion-driven) |
+| long-form deconstruction | story-long-analyze | Deep deconstruction of long fiction |
+| short-story deconstruction | story-short-analyze | Short-story deconstruction and analysis |
+| long-form market scan | story-long-scan | Long-fiction market and trend research |
+| short-form market scan | story-short-scan | Short-story market and trend research |
+| remove AI-writing patterns | story-deslop | Remove AI-writing tells |
+| cover | story-cover | Generate cover art |
+| publishing metadata | story-publish | Publishing prep: organize and check platform book metadata |
+| review | story-review | Multi-perspective review; falls back to single-thread review without custom agents |
+| import | story-import | Import an existing manuscript into the project structure |
+| story toolbox | story | Automatic dispatch for ambiguous intent |
+| set up a writing project | story-setup | General project structure and skill entry point |
+| browser session / fetch | browser-cdp | Browser CDP tool; requires local script and browser control permission on the platform |
+
+## Project Layout
+
+- `skills/` — project-local skills; the agent reads the matching `SKILL.md` first, then `references/` as needed
+- `deconstructions/` — deconstruction analysis output
+- `novels/{Book Title}/manuscript/` — long-form chapter prose
+- `short-stories/{Title}/draft.md` — short-story prose
+- `novels/{Book Title}/settings/` — character, world, and genre settings
+- `novels/{Book Title}/outline/` — volume outlines, chapter outlines, and range outlines
+- `novels/{Book Title}/tracking/` — `_tracking-state.json` is the single source of truth; generates the fixed 7-column `context.md`, chapter records, core character snapshots, foreshadowing list, and author/reader timelines
+- `novels/{Book Title}/benchmarks/` — benchmark analysis
+
+## General Usage Conventions
+
+- An outline must exist before prose: long-form needs `outline/chapter-NNN.md` (or a range outline `outline/chapter-NNN-NNN.md`), short-form needs `section-outline.md`.
+- Platforms without hooks cannot automatically block out-of-bounds prose edits; the agent must check the outline, context, and tracking files itself when running a writing skill.
+- Platforms without custom agents run solo/direct; when a skill asks for `story-architect`, `narrative-writer`, etc., the current agent completes the work directly and tells the author in one plain sentence (e.g. "I'll handle this directly"), without technical terms.
+- **Run deslop after every chapter** (no hook will check for you): after prose is saved, in the same round follow the writing skill's deslop flow to review `review_required` mechanical patterns (the word list is only a context pointer, not a word-by-word ban); when node is available, run the writing skill's `scripts/check-ai-patterns.js --check --mode=auto --respect-skip --fail-on=review_required {prose file}`. For `review_required` hits, rewrite first; if genuinely needed, attach a short reason (long-form allows them with `--ack <rule>:<reason>`). When the author explicitly says "skip deslop for this chapter", add `<!-- deslop:skip -->` under the title line to skip.
+
+## Working with the Author
+
+- Reply in the author's language, including progress notes while waiting for background assistants. Talk in plain story language (book, chapter, outline, setting); don't expose script names, field names, or status names; include the raw error when reporting a failure. Template blocks marked `<!-- author-report -->` are format references only: reply with the text inside them directly, without code fences.
+- When the author asks to remember, change, or forget a writing habit or preference (e.g. "Remember: this book uses single quotes for dialogue"), route through "Author Memory" in `story-long-write` / `story-short-write` based on the explicit type or the current book. A general habit with no active book defaults to the long-form entry; if it is book-specific and no book can be located, ask which book—don't require creating a book first. Write to `.story/author-memory/` in the relevant workspace or book directory; never store it in the coding tool's built-in memory. Carry out one-off requests directly; do not record them.
+- Never modify installed skill files (`SKILL.md`, `references/`, `scripts/`; redeploying with story-setup is the only exception). If a skill script reports an error, stop and tell the author the error and the command that was run; do not patch around it.
+
+## Context Recovery After Compaction
+
+Key writing context to restore:
+1. Current writing project title and progress
+2. The most recent character setting changes discussed
+3. Unfinished foreshadowing threads
+4. The current chapter's emotional/rhythmic target
+
+Long-form: read `novels/{Book Title}/tracking/context.md` first. Short-form: read `short-stories/{Title}/setting.md` and `short-stories/{Title}/section-outline.md` first.

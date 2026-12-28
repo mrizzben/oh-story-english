@@ -1,0 +1,82 @@
+name: Feature request
+description: Propose a new capability with a clear user problem, use case and acceptance result
+title: "[Feature] "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem, use case and expected result. For runtime/IDE adaptation requests, include official extension or Skills documentation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Who runs into what obstacle in what situation? Why can you not do it today?
+      placeholder: When I ..., because ..., I cannot ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the capability you want to add or change; implementation detail is optional.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance result
+      description: What can a user do after this is implemented, and how do we know it works?
+      placeholder: After implementation, running ... in ... should ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_workaround
+    attributes:
+      label: Current workaround
+      description: Can this be done today with an existing skill, generic Agent skills workflow or manual steps?
+    validations:
+      required: true
+
+  - type: input
+    id: runtime_docs
+    attributes:
+      label: Runtime / IDE official documentation
+      description: Required for adaptation requests; other requests can write "N/A".
+      placeholder: Link to official extension, plugin, agent, Skills or hooks documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Contribution willingness
+      options:
+        - I can help test
+        - I can try to submit a PR
+        - I can provide environment or reproduction details
+        - I can only describe the request for now
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Screenshots, similar product behavior, related issues or links.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checks
+      options:
+        - label: I searched existing issues and discussions and did not find the same request.
+          required: true
+        - label: I confirm this is not a simple usage question; usage questions belong in Discussions.
+          required: true

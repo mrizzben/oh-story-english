@@ -1,0 +1,141 @@
+name: Output quality case
+description: Submit a concrete generation case where prose, characters, pacing, logic or AI flavor fell short
+title: "[Output Case] "
+labels:
+  - output-case
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This collects real generation cases. Provide the necessary context, the actual output and the specific issue.
+
+        Issues are public. Submit only content you are allowed to share; do not paste full manuscripts, API keys, tokens or personal information.
+
+  - type: input
+    id: version
+    attributes:
+      label: Oh Story version
+      description: See `skills/story/VERSION`; if using main, provide the commit SHA.
+      placeholder: e.g. 0.7.7 or a03f0a8
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - ZCode
+        - OpenClaw
+        - Reasonix
+        - Google Antigravity
+        - Generic agent / Web AI
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: Give the actual model name and version that performed the writing
+    validations:
+      required: true
+
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill used
+      multiple: true
+      options:
+        - story-long-write
+        - story-short-write
+        - story-deslop
+        - story-review
+        - story-import
+        - story-long-analyze
+        - story-short-analyze
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to get?
+      description: State the plot, character or emotional goal for this passage; do not just write "better prose".
+      placeholder: e.g. The heroine already suspects the hero but cannot expose him yet; she should stay natural and test him through details.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Minimal necessary context
+      description: Provide only the settings, outline, previous text or instructions needed to judge this case; do not paste the whole project.
+      placeholder: Character constraints, relevant plot beats, immediately preceding text, extra prompt, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual output excerpt
+      description: 200-1,500 words recommended; keep enough surrounding context. For longer output, cut the continuous excerpt that best shows the issue.
+      placeholder: Paste the actual continuous output excerpt.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What specifically fell short?
+      description: Quote at least one concrete location and explain which character, plot, style or pacing requirement it violates.
+      placeholder: |
+        Quote: "So you've been lying to me all along!" she cried.
+        Problem: The reaction is too direct, violates the "hides emotions by habit" setting, and releases this chapter's conflict too early.
+    validations:
+      required: true
+
+  - type: textarea
+    id: direction
+    attributes:
+      label: Desired direction
+      description: A full rewrite is not required, but explain what treatment would better fit the goal.
+      placeholder: She should pretend to believe him first, then test him by asking about timing and noticing marks on his clothes.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Retry behavior
+      options:
+        - Same issue appears repeatedly with the same input
+        - Same issue appears repeatedly across similar chapters
+        - Issue disappears on regeneration
+        - Not retried yet
+    validations:
+      required: true
+
+  - type: input
+    id: attempts
+    attributes:
+      label: Attempts
+      placeholder: e.g. 2 out of 3 generations showed it
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checks
+      options:
+        - label: I identified the specific problem rather than only general labels like "AI-flavored" or "no emotion".
+          required: true
+        - label: I have the right to share this content and removed API keys, tokens, personal information and manuscripts I do not want to share.
+          required: true

@@ -1,0 +1,9 @@
+{
+  "name": "oh-story-english",
+  "version": "0.14.0",
+  "description": "Agent skill pack for fiction writers on English-market platforms: 14 skills covering market scanning, deconstruction, outlining, drafting, continuity tracking, de-AI revision, and cover generation.",
+  "skills": "skills",
+  "commands": "skills/story-setup/references/zcode/commands",
+  "agents": "skills/story-setup/references/zcode/agents",
+  "hooks": "skills/story-setup/references/zcode/hooks/hooks.json"
+}

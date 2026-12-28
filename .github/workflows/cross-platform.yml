@@ -1,0 +1,129 @@
+name: Cross-platform smoke test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cross-platform-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  repo-lint-and-adapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          # Node 22.6+ lets test-opencode-plugin.mjs (via check-opencode-adapter) execute plugin.ts directly.
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.x'
+      - name: Repo lint & doc budget
+        run: |
+          python3 scripts/lint-repo.py
+          node scripts/check-doc-budget.mjs
+      - name: Repo guard & contract regressions
+        run: |
+          python3 scripts/test-static-check.py
+          python3 scripts/test-current-skill-contracts.py
+          python3 scripts/test-handoff-contracts.py
+          python3 scripts/test-doc-budget.py
+          python3 scripts/test-shared-assets.py
+          python3 scripts/test-shared-references.py
+          python3 scripts/test-agent-permissions.py
+      - name: Check story-setup deployment
+        run: bash scripts/check-story-setup-deployment.sh
+      - name: Check 7 host adapters
+        run: |
+          bash scripts/check-claude-adapter.sh
+          bash scripts/check-codex-adapter.sh
+          bash scripts/check-antigravity-adapter.sh
+          bash scripts/check-opencode-adapter.sh
+          bash scripts/check-openclaw-skills.sh
+          bash scripts/check-zcode-adapter.sh
+          bash scripts/check-reasonix-adapter.sh
+      - name: Syntax-check browser helper scripts
+        run: |
+          find skills \( -name 'setup-cdp-chrome.js' \) -print0 |
+          while IFS= read -r -d '' f; do
+            echo "node --check $f"
+            node --check "$f"
+          done
+
+  cross-platform-runtime:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ubuntu
+            os: ubuntu-latest
+          - name: windows
+            os: windows-latest
+          - name: macos
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.x'
+      - name: Cross-runtime plugin packaging
+        run: |
+          python scripts/check-plugin-packaging.py
+          python scripts/test-plugin-packaging.py
+      - name: Native Node detector & contract tests (Linux full)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          node --test scripts/test-ai-patterns.mjs scripts/test-degeneration.mjs scripts/test-outline-copy.mjs
+          node --test tests/pipeline-analyze-write.test.mjs
+          node scripts/test-phase2-contract.js
+          node scripts/test-delivery-contract.js
+          node scripts/test-outline-contract.js
+          node scripts/test-normalize-punctuation.js
+      - name: Native Node cross-platform tests (Windows/macOS)
+        if: matrix.os != 'ubuntu-latest'
+        run: |
+          node scripts/test-delivery-contract.js
+          node scripts/test-normalize-punctuation.js
+      - name: Python runtime regressions (Linux full)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python scripts/test-publish-format.py
+          python scripts/test-writer-pipeline.py
+          python scripts/test-style-precedence.py
+          python scripts/test-tracking-commit.py
+          python scripts/test-storyctl.py
+          python scripts/test-chapter-completion-lifecycle.py
+          python scripts/test-author-memory-commit.py
+          python scripts/test-long-analyze-runtime.py
+      - name: Python cross-platform runtime tests (Windows/macOS)
+        if: matrix.os != 'ubuntu-latest'
+        run: |
+          python scripts/test-publish-format.py
+          python scripts/test-tracking-commit.py
+          python scripts/test-storyctl.py
+      - name: Hook & continuity regressions
+        shell: bash
+        run: |
+          node --test scripts/test-story-hook-core.mjs scripts/test-claude-hooks.mjs scripts/test-codex-hooks.mjs scripts/test-antigravity-hooks.mjs scripts/test-zcode-hooks.mjs
+          node --experimental-strip-types --test scripts/test-opencode-plugin.mjs
+      - name: Setup Chrome
+        if: matrix.os != 'ubuntu-latest'
+        uses: browser-actions/setup-chrome@c785b87e244131f27c9f19c1a33e2ead956ab7ce # v1
+        with:
+          chrome-version: stable
+      - name: Verify Chrome CDP setup dry-run
+        if: matrix.os != 'ubuntu-latest'
+        run: |
+          node skills/browser-cdp/scripts/setup-cdp-chrome.js 9222 --dry-run

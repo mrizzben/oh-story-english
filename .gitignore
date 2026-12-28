@@ -1,0 +1,19 @@
+.DS_Store
+**/.omc/
+.claude/
+.agents/*
+!.agents/skills
+!.agents/notes
+.codebuddy/
+.codewhale/
+node_modules/
+playwright-report/
+test-results/
+_archive/
+skills-lock.json
+docs/plans/
+__pycache__/
+*.pyc
+
+# Third-party source text is not tracked: the demo deconstruction includes only our generated analysis artifacts
+demo/deconstructions/*/source/

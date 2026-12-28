@@ -1,0 +1,13 @@
+{
+  "name": "oh-story-english-zcode",
+  "description": "ZCode plugin marketplace for Oh Story, the English-market fiction-writing skill pack.",
+  "version": 1,
+  "plugins": [
+    {
+      "name": "oh-story-english",
+      "source": "./",
+      "version": "0.14.0",
+      "description": "14 fiction-writing skills, commands, and ZCode prose guards."
+    }
+  ]
+}

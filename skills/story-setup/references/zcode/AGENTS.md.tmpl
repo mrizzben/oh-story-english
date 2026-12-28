@@ -1,0 +1,58 @@
+# {Project Name} — Story Writing Toolkit (ZCode)
+
+This project is connected to ZCode through oh-story. Prefer calling skills with `$skill-name`, or pick a same-named Skill or Command from the `/` panel.
+
+## Skill Routing
+
+| Command / intent | Skill | Description |
+|---|---|---|
+| `$story-long-write`, long-form writing | story-long-write | Long-form fiction writing (chapter by chapter) |
+| `$story-short-write`, short-form writing | story-short-write | Short-story writing (emotion-driven) |
+| `$story-long-analyze`, long-form deconstruction | story-long-analyze | Deep deconstruction of long fiction |
+| `$story-short-analyze`, short-story deconstruction | story-short-analyze | Short-story deconstruction and analysis |
+| `$story-long-scan`, long-form market scan | story-long-scan | Long-fiction market and trend research |
+| `$story-short-scan`, short-form market scan | story-short-scan | Short-story market and trend research |
+| `$story-deslop`, remove AI-writing patterns | story-deslop | Remove AI-writing tells |
+| `$story-cover`, cover | story-cover | Generate cover art |
+| `$story-publish`, publishing metadata | story-publish | Publishing prep: organize and check platform book metadata |
+| `$story-review`, review | story-review | Multi-perspective review; falls back to solo when required roles are unavailable |
+| `$story-import`, import | story-import | Import an existing manuscript into the project structure |
+| `$story`, story toolbox | story | Toolbox router with automatic intent dispatch |
+| `$story-setup`, set up a writing project | story-setup | Deploy ZCode Skills, Commands, Hooks, and AGENTS.md |
+| `$browser-cdp` | browser-cdp | Browser CDP tool |
+
+## Project Layout
+
+- `.zcode/skills/` — project-local Skills, taking priority over same-named plugin Skills
+- `.zcode/commands/` — project-local Commands
+- `.zcode/hooks/` — oh-story ZCode Hook runner
+- `deconstructions/` — deconstruction analysis output
+- `novels/{Book Title}/manuscript/` — long-form chapter prose
+- `short-stories/{Title}/draft.md` — short-story prose
+- `novels/{Book Title}/settings/` — character, world, and genre settings
+- `novels/{Book Title}/outline/` — volume outlines and chapter outlines
+- `novels/{Book Title}/tracking/` — `_tracking-state.json` is the single source of truth; generates the fixed 7-column `context.md`, chapter records, core character snapshots, foreshadowing list, and author/reader timelines
+- `novels/{Book Title}/benchmarks/` — benchmark analysis referenced by the current project
+
+## ZCode Project Conventions
+
+- An outline must exist before prose: long-form needs `outline/chapter-NNN.md` (or a range outline `outline/chapter-NNN-NNN.md`), short-form needs `section-outline.md`. The PreToolUse hook enforces a mechanical guard, but the skill flow itself must follow this rule too.
+- After prose is written, the PostToolUse hook checks saved files, truncation, placeholders, engineering-jargon leaks, repetition, and duplicate titles; word count is only measured by the writing flow's final `chapter check`.
+- ZCode supports plugin subagents. Roles such as `story-architect`, `narrative-writer`, and `consistency-checker` are registered by the enabled oh-story plugin and dispatched through the `Agent` tool using its actual schema; do not check `.zcode/agents/`, and do not force a fallback based on the host name. Use solo/direct only when a required role or tool is missing or the call fails (tell the author in one plain sentence); when a role is missing, update/enable the plugin and start a new session.
+- Do not read `.zcode/rules` or nested `AGENTS.md`; this file and the matching Skill are the authoritative rules.
+
+## Working with the Author
+
+- Reply in the author's language, including progress notes while waiting for background assistants. Talk in plain story language (book, chapter, outline, setting); don't expose script names, field names, or status names; include the raw error when reporting a failure. Template blocks marked `<!-- author-report -->` are format references only: reply with the text inside them directly, without code fences.
+- When the author asks to remember, change, or forget a writing habit or preference (e.g. "Remember: this book uses single quotes for dialogue"), route through "Author Memory" in `story-long-write` / `story-short-write` based on the explicit type or the current book. A general habit with no active book defaults to the long-form entry; if it is book-specific and no book can be located, ask which book—don't require creating a book first. Write to `.story/author-memory/` in the relevant workspace or book directory; never store it in the coding tool's built-in memory. Carry out one-off requests directly; do not record them.
+- Never modify installed skill files (`SKILL.md`, `references/`, `scripts/`; redeploying with story-setup is the only exception). If a skill script reports an error, stop and tell the author the error and the command that was run; do not patch around it.
+
+## Context Recovery After Compaction
+
+Before resuming writing, confirm:
+1. Current book and completed chapters;
+2. The most recent character/setting changes;
+3. Unresolved foreshadowing;
+4. The current chapter's emotional and rhythmic goals.
+
+Long-form: read `novels/{Book Title}/tracking/context.md` first. Short-form: read `short-stories/{Title}/setting.md` and `short-stories/{Title}/section-outline.md` first.

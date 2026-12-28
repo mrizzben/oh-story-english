@@ -1,0 +1,1751 @@
+{
+  "_comment": [
+    "Hot-path document budget. Metric = character count after stripping all whitespace (English letters and punctuation both count; editing punctuation or line breaks does not change the reading).",
+    "Only files that enter model context on every session or every chapter are registered; cold paths (story-setup host deployment beyond diagnostics, UPGRADING, deconstruction templates) are not listed here and grow freely on demand.",
+    "Ceiling exemptions: paths whose measured English per-call load exceeds 35K are still measured and budgeted, and are listed in path_ceiling.exempt with the re-base reason; do not remove the measurement when exempting.",
+    "English-market re-base: every file and path budget below was recalculated from actual English content after the translation/rewrite; the 35K path ceiling is unchanged. Budgets are intentionally tight (rounded up to the next 10 chars with about 2% headroom for routine edits).",
+    "When a budget is exceeded: first delete an equal amount of old text; if it cannot be cut, raise budget in this file and explain in the PR why this new rule deserves to be paid in every session of every user. Raising budget is allowed, but it must be an explicit decision.",
+    "When adding a new hot-path file, register it here, or it is not constrained at all."
+  ],
+  "files": [
+    {
+      "path": "skills/story/SKILL.md",
+      "budget": 10210,
+      "why": "Skill entry document read on every story call; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/SKILL.md",
+      "budget": 6660,
+      "why": "Skill entry document read on every story-publish call; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/references/amazon-kdp.md",
+      "budget": 2880,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/references/wattpad.md",
+      "budget": 2760,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/references/royal-road.md",
+      "budget": 2930,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/references/ream.md",
+      "budget": 3090,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-publish/references/draft2digital.md",
+      "budget": 3260,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/author-memory.md",
+      "budget": 6880,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-review/references/batch-review.md",
+      "budget": 2030,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/SKILL.md",
+      "budget": 10590,
+      "why": "Skill entry document read on every story-long-write call; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/flow-opening-plan.md",
+      "budget": 13630,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/flow-outline.md",
+      "budget": 14130,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/flow-drafting.md",
+      "budget": 12630,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/flow-revision.md",
+      "budget": 8050,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/benchmark-recall.md",
+      "budget": 4790,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/agent-calls.md",
+      "budget": 5080,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/tracking-protocol.md",
+      "budget": 7540,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/contemporary-romance.md",
+      "budget": 4380,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/dark-romance.md",
+      "budget": 4770,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/epic-fantasy.md",
+      "budget": 3580,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/general-long.md",
+      "budget": 4210,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/historical-fiction.md",
+      "budget": 4090,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/horror.md",
+      "budget": 4050,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/literary-fiction.md",
+      "budget": 4230,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/mystery.md",
+      "budget": 4190,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/post-apocalyptic.md",
+      "budget": 4010,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/progression-fantasy.md",
+      "budget": 4150,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/romantasy.md",
+      "budget": 4200,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/science-fiction.md",
+      "budget": 4020,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/thriller.md",
+      "budget": 4250,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/urban-fantasy.md",
+      "budget": 3930,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-long-write/references/genre-styles/young-adult.md",
+      "budget": 4270,
+      "why": "Long-form genre pack loaded by the writer or story-architect for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/SKILL.md",
+      "budget": 9640,
+      "why": "Skill entry document read on every story-short-write call; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/short-plan.md",
+      "budget": 5560,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/short-delivery.md",
+      "budget": 2230,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/benchmark-recall.md",
+      "budget": 3240,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/agent-calls.md",
+      "budget": 2390,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/family-drama.md",
+      "budget": 3750,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/fantasy-short.md",
+      "budget": 3520,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/feel-good.md",
+      "budget": 3690,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/general-short.md",
+      "budget": 3990,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/horror-short.md",
+      "budget": 3680,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/literary-short.md",
+      "budget": 3590,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/meet-cute-romance.md",
+      "budget": 3850,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/mystery-short.md",
+      "budget": 3690,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/revenge-comeuppance.md",
+      "budget": 3700,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/sci-fi-short.md",
+      "budget": 3620,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/second-chance-romance.md",
+      "budget": 3810,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-short-write/references/genre-styles/thriller-short.md",
+      "budget": 3540,
+      "why": "Short-form genre pack loaded by the short writer for this genre; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-deslop/SKILL.md",
+      "budget": 9580,
+      "why": "Skill entry document read on every story-deslop call; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-deslop/references/deslop-guide.md",
+      "budget": 6750,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-deslop/references/signal-index.md",
+      "budget": 2020,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-deslop/references/banned-words.md",
+      "budget": 3240,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-deslop/references/short-deslop.md",
+      "budget": 2050,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-setup/references/templates/agents/narrative-writer.md",
+      "budget": 10630,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-setup/references/agent-references/long-writer-rules.md",
+      "budget": 5860,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-setup/references/agent-references/long-architect-rules.md",
+      "budget": 4940,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    },
+    {
+      "path": "skills/story-setup/references/agent-references/long-consistency-rules.md",
+      "budget": 3160,
+      "why": "Hot-path reference loaded into the model context during the role's standard calls; budget re-based for English content."
+    }
+  ],
+  "paths": [
+    {
+      "label": "Publishing preparation",
+      "files": [
+        "skills/story-publish/SKILL.md"
+      ],
+      "why": "Publishing preparation: one platform reference plus optional cover plan and API fallback.",
+      "branches": [
+        {
+          "label": "amazon-kdp",
+          "files": [
+            "skills/story-publish/references/amazon-kdp.md"
+          ],
+          "budget": 9530
+        },
+        {
+          "label": "wattpad",
+          "files": [
+            "skills/story-publish/references/wattpad.md"
+          ],
+          "budget": 9420
+        },
+        {
+          "label": "royal-road",
+          "files": [
+            "skills/story-publish/references/royal-road.md"
+          ],
+          "budget": 9580
+        },
+        {
+          "label": "ream",
+          "files": [
+            "skills/story-publish/references/ream.md"
+          ],
+          "budget": 9750
+        },
+        {
+          "label": "draft2digital",
+          "files": [
+            "skills/story-publish/references/draft2digital.md"
+          ],
+          "budget": 9910
+        },
+        {
+          "label": "cover plan",
+          "files": [
+            "skills/story-cover/SKILL.md",
+            "skills/story-cover/references/cover-styles.md"
+          ],
+          "budget": 28800
+        },
+        {
+          "label": "cover API fallback",
+          "files": [
+            "skills/story-cover/references/api-fallback.md"
+          ],
+          "budget": 10630
+        }
+      ],
+      "stacking": {
+        "budget": 36030,
+        "slots": [
+          [
+            "amazon-kdp",
+            "wattpad",
+            "royal-road",
+            "ream",
+            "draft2digital"
+          ],
+          [
+            "cover plan"
+          ],
+          [
+            "cover API fallback"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Consistency check (consistency-checker call)",
+      "files": [
+        "skills/story-setup/references/agent-references/agent-quality.md"
+      ],
+      "why": "Consistency check: long projects add long-consistency-rules; short projects do not.",
+      "agent": "skills/story-setup/references/templates/agents/consistency-checker.md",
+      "branches": [
+        {
+          "label": "short project",
+          "files": [],
+          "budget": 14020
+        },
+        {
+          "label": "long project",
+          "files": [
+            "skills/story-setup/references/agent-references/long-consistency-rules.md"
+          ],
+          "budget": 17170
+        }
+      ]
+    },
+    {
+      "label": "Long-form author memory (main session)",
+      "files": [
+        "skills/story-long-write/SKILL.md",
+        "skills/story-long-write/references/author-memory.md"
+      ],
+      "why": "Author memory management in the long-form main session.",
+      "budget": 17470
+    },
+    {
+      "label": "Deconstruction per batch (chapter-extractor call)",
+      "files": [],
+      "why": "Per-batch deconstruction task run by chapter-extractor.",
+      "agent": "skills/story-setup/references/templates/agents/chapter-extractor.md",
+      "budget": 15380
+    },
+    {
+      "label": "Research lookup (story-explorer call)",
+      "files": [],
+      "why": "Story-explorer lookups, optionally adding benchmark recall for pre-writing.",
+      "agent": "skills/story-setup/references/templates/agents/story-explorer.md",
+      "branches": [
+        {
+          "label": "general query (characters / foreshadowing / settings / timeline / progress / relationships)",
+          "files": [],
+          "budget": 10760
+        },
+        {
+          "label": "pre-writing benchmark recall (benchmark_style_load)",
+          "files": [
+            "skills/story-setup/references/agent-references/benchmark-style-load.md"
+          ],
+          "budget": 20540
+        }
+      ]
+    },
+    {
+      "label": "Writing environment deployment (story-setup)",
+      "files": [
+        "skills/story-setup/SKILL.md",
+        "skills/story-setup/references/diagnostics.md"
+      ],
+      "why": "Writing environment deployment: one host deployment reference at a time, plus diagnostics; exempt from the 35K path ceiling because host deploy files stack.",
+      "branches": [
+        {
+          "label": "antigravity",
+          "files": [
+            "skills/story-setup/references/deploy-antigravity.md"
+          ],
+          "budget": 31640
+        },
+        {
+          "label": "claude-code",
+          "files": [
+            "skills/story-setup/references/deploy-claude-code.md"
+          ],
+          "budget": 29770
+        },
+        {
+          "label": "codex",
+          "files": [
+            "skills/story-setup/references/deploy-codex.md"
+          ],
+          "budget": 28840
+        },
+        {
+          "label": "generic",
+          "files": [
+            "skills/story-setup/references/deploy-generic.md"
+          ],
+          "budget": 24810
+        },
+        {
+          "label": "openclaw",
+          "files": [
+            "skills/story-setup/references/deploy-openclaw.md"
+          ],
+          "budget": 25270
+        },
+        {
+          "label": "opencode",
+          "files": [
+            "skills/story-setup/references/deploy-opencode.md"
+          ],
+          "budget": 32960
+        },
+        {
+          "label": "reasonix",
+          "files": [
+            "skills/story-setup/references/deploy-reasonix.md"
+          ],
+          "budget": 26030
+        },
+        {
+          "label": "zcode",
+          "files": [
+            "skills/story-setup/references/deploy-zcode.md"
+          ],
+          "budget": 30080
+        }
+      ],
+      "stacking": {
+        "budget": 74070,
+        "slots": [
+          [
+            "antigravity"
+          ],
+          [
+            "claude-code"
+          ],
+          [
+            "codex"
+          ],
+          [
+            "generic"
+          ],
+          [
+            "openclaw"
+          ],
+          [
+            "opencode"
+          ],
+          [
+            "reasonix"
+          ],
+          [
+            "zcode"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Long-form market scan",
+      "files": [
+        "skills/story-long-scan/SKILL.md",
+        "skills/story-long-scan/references/topic-decision.md"
+      ],
+      "why": "Long-form market scan: base plus one platform reference, manual ranking input, or built-in trends.",
+      "branches": [
+        {
+          "label": "amazon-kindle",
+          "files": [
+            "skills/story-long-scan/references/platform-amazon-kindle.md"
+          ],
+          "budget": 9440
+        },
+        {
+          "label": "ream",
+          "files": [
+            "skills/story-long-scan/references/platform-ream.md"
+          ],
+          "budget": 8680
+        },
+        {
+          "label": "royal-road",
+          "files": [
+            "skills/story-long-scan/references/platform-royal-road.md"
+          ],
+          "budget": 9240
+        },
+        {
+          "label": "scribble-hub",
+          "files": [
+            "skills/story-long-scan/references/platform-scribble-hub.md"
+          ],
+          "budget": 8740
+        },
+        {
+          "label": "substack",
+          "files": [
+            "skills/story-long-scan/references/platform-substack.md"
+          ],
+          "budget": 8740
+        },
+        {
+          "label": "wattpad",
+          "files": [
+            "skills/story-long-scan/references/platform-wattpad.md"
+          ],
+          "budget": 9070
+        },
+        {
+          "label": "manual ranking input",
+          "files": [
+            "skills/story-long-scan/references/manual-rank-input.md"
+          ],
+          "budget": 8520
+        },
+        {
+          "label": "built-in trends",
+          "files": [
+            "skills/story-long-scan/references/genre-trends.md"
+          ],
+          "budget": 10630
+        }
+      ]
+    },
+    {
+      "label": "Short-form market scan",
+      "files": [
+        "skills/story-short-scan/SKILL.md",
+        "skills/story-short-scan/references/topic-match.md"
+      ],
+      "why": "Short-form market scan: base plus one platform reference, author-provided ranking input or built-in knowledge.",
+      "branches": [
+        {
+          "label": "amazon-short-reads",
+          "files": [
+            "skills/story-short-scan/references/platform-amazon-short-reads.md"
+          ],
+          "budget": 9240
+        },
+        {
+          "label": "magazines",
+          "files": [
+            "skills/story-short-scan/references/platform-magazines.md"
+          ],
+          "budget": 9010
+        },
+        {
+          "label": "royal-road",
+          "files": [
+            "skills/story-short-scan/references/platform-royal-road.md"
+          ],
+          "budget": 8650
+        },
+        {
+          "label": "wattpad-ream",
+          "files": [
+            "skills/story-short-scan/references/platform-wattpad-ream.md"
+          ],
+          "budget": 8960
+        },
+        {
+          "label": "manual ranking input",
+          "files": [
+            "skills/story-short-scan/references/manual-rank-input.md"
+          ],
+          "budget": 8530
+        },
+        {
+          "label": "built-in knowledge",
+          "files": [
+            "skills/story-short-scan/references/real-market-data.md"
+          ],
+          "budget": 9560
+        }
+      ]
+    },
+    {
+      "label": "Short deconstruction Stages 2-3",
+      "files": [
+        "skills/story-short-analyze/SKILL.md",
+        "skills/story-short-analyze/references/output-contract.md",
+        "skills/story-short-analyze/references/stage2-3-structure-emotion.md",
+        "skills/story-short-analyze/references/analysis-short-genres.md"
+      ],
+      "why": "Short deconstruction stages 2-3: structure and emotion extraction, with optional suspense or mechanics depth.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 33190
+        },
+        {
+          "label": "evidence-chain or information-gap driven source",
+          "files": [
+            "skills/story-short-analyze/references/analysis-short-suspense.md"
+          ],
+          "budget": 37350
+        },
+        {
+          "label": "repeating core mechanic",
+          "files": [
+            "skills/story-short-analyze/references/analysis-short-mechanics.md"
+          ],
+          "budget": 36750
+        }
+      ],
+      "stacking": {
+        "budget": 40910,
+        "slots": [
+          [
+            "evidence-chain or information-gap driven source"
+          ],
+          [
+            "repeating core mechanic"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Short deconstruction Stages 4-6",
+      "files": [
+        "skills/story-short-analyze/SKILL.md",
+        "skills/story-short-analyze/references/output-contract.md",
+        "skills/story-short-analyze/references/stage4-6-reversal-summary.md"
+      ],
+      "why": "Short deconstruction stages 4-6: reversal and summary, optionally character depth.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 33890
+        },
+        {
+          "label": "deep dive on contrast, motive, antagonist, relationship or romance",
+          "files": [
+            "skills/story-short-analyze/references/analysis-characters.md"
+          ],
+          "budget": 37650
+        }
+      ]
+    },
+    {
+      "label": "Short deconstruction optional comparison or section rhythm",
+      "files": [
+        "skills/story-short-analyze/SKILL.md",
+        "skills/story-short-analyze/references/optional-modules.md"
+      ],
+      "why": "Short deconstruction optional comparison or section-rhythm module.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 9240
+        }
+      ]
+    },
+    {
+      "label": "Import: reverse-outline per batch (main session)",
+      "files": [
+        "skills/story-import/SKILL.md",
+        "skills/story-import/references/outline-reverse.md",
+        "skills/story-import/references/outline-reverse-rules.md"
+      ],
+      "why": "Import reverse-outline per batch handled in the main session.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 19120
+        }
+      ]
+    },
+    {
+      "label": "Import: reverse-outline per batch (story-architect task pack)",
+      "files": [
+        "skills/story-import/references/outline-reverse-rules.md"
+      ],
+      "why": "Import reverse-outline per batch delegated to story-architect.",
+      "agent": "skills/story-setup/references/templates/agents/story-architect.md",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 13180
+        }
+      ]
+    },
+    {
+      "label": "Short-form full flow (Phases 1-4, main session)",
+      "files": [
+        "skills/story-short-write/SKILL.md"
+      ],
+      "why": "Short-form full flow: main session loads one genre pack, optional benchmark recall and writer dispatch.",
+      "branches": [
+        {
+          "label": "family-drama",
+          "files": [
+            "skills/story-short-write/references/genre-styles/family-drama.md"
+          ],
+          "budget": 13380
+        },
+        {
+          "label": "fantasy-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/fantasy-short.md"
+          ],
+          "budget": 13160
+        },
+        {
+          "label": "feel-good",
+          "files": [
+            "skills/story-short-write/references/genre-styles/feel-good.md"
+          ],
+          "budget": 13320
+        },
+        {
+          "label": "general-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/general-short.md"
+          ],
+          "budget": 13630
+        },
+        {
+          "label": "horror-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/horror-short.md"
+          ],
+          "budget": 13320
+        },
+        {
+          "label": "literary-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/literary-short.md"
+          ],
+          "budget": 13230
+        },
+        {
+          "label": "meet-cute-romance",
+          "files": [
+            "skills/story-short-write/references/genre-styles/meet-cute-romance.md"
+          ],
+          "budget": 13490
+        },
+        {
+          "label": "mystery-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/mystery-short.md"
+          ],
+          "budget": 13320
+        },
+        {
+          "label": "revenge-comeuppance",
+          "files": [
+            "skills/story-short-write/references/genre-styles/revenge-comeuppance.md"
+          ],
+          "budget": 13340
+        },
+        {
+          "label": "sci-fi-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/sci-fi-short.md"
+          ],
+          "budget": 13260
+        },
+        {
+          "label": "second-chance-romance",
+          "files": [
+            "skills/story-short-write/references/genre-styles/second-chance-romance.md"
+          ],
+          "budget": 13450
+        },
+        {
+          "label": "thriller-short",
+          "files": [
+            "skills/story-short-write/references/genre-styles/thriller-short.md"
+          ],
+          "budget": 13180
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-short-write/references/benchmark-recall.md"
+          ],
+          "budget": 12880
+        },
+        {
+          "label": "hand to writer (draft or deslop)",
+          "files": [
+            "skills/story-short-write/references/agent-calls.md"
+          ],
+          "budget": 12030
+        }
+      ],
+      "stacking": {
+        "budget": 19250,
+        "slots": [
+          [
+            "family-drama",
+            "fantasy-short",
+            "feel-good",
+            "general-short",
+            "horror-short",
+            "literary-short",
+            "meet-cute-romance",
+            "mystery-short",
+            "revenge-comeuppance",
+            "sci-fi-short",
+            "second-chance-romance",
+            "thriller-short"
+          ],
+          [
+            "with benchmark"
+          ],
+          [
+            "hand to writer (draft or deslop)"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Short-form author memory (main session)",
+      "files": [
+        "skills/story-short-write/SKILL.md",
+        "skills/story-short-write/references/author-memory.md"
+      ],
+      "why": "Short-form author memory management.",
+      "budget": 16520
+    },
+    {
+      "label": "Short-form Phase 1-2 concept and outline (main session)",
+      "files": [
+        "skills/story-short-write/SKILL.md",
+        "skills/story-short-write/references/short-plan.md"
+      ],
+      "why": "Short-form phase 1-2 concept and section outline.",
+      "budget": 15190
+    },
+    {
+      "label": "Short-form Phase 4 final check and delivery (main session)",
+      "files": [
+        "skills/story-short-write/SKILL.md",
+        "skills/story-short-write/references/short-delivery.md"
+      ],
+      "why": "Short-form phase 4 final check and delivery.",
+      "budget": 11870
+    },
+    {
+      "label": "Long-form project start, settings and volume outline (main session)",
+      "files": [
+        "skills/story-long-write/SKILL.md",
+        "skills/story-long-write/references/flow-opening-plan.md",
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form project start, settings and volume outline.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 28990
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 33780
+        },
+        {
+          "label": "dispatch agent",
+          "files": [
+            "skills/story-long-write/references/agent-calls.md"
+          ],
+          "budget": 34060
+        }
+      ],
+      "stacking": {
+        "budget": 38850,
+        "slots": [
+          [
+            "with benchmark"
+          ],
+          [
+            "dispatch agent"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Long-form chapter outline creation (main session)",
+      "files": [
+        "skills/story-long-write/SKILL.md",
+        "skills/story-long-write/references/flow-outline.md",
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form chapter outline creation.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 29480
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 34270
+        },
+        {
+          "label": "dispatch agent",
+          "files": [
+            "skills/story-long-write/references/agent-calls.md"
+          ],
+          "budget": 34560
+        }
+      ],
+      "stacking": {
+        "budget": 39350,
+        "slots": [
+          [
+            "with benchmark"
+          ],
+          [
+            "dispatch agent"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Long-form single chapter and daily updates (main session)",
+      "files": [
+        "skills/story-long-write/SKILL.md",
+        "skills/story-long-write/references/flow-drafting.md",
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form single-chapter drafting and daily updates.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 27980
+        },
+        {
+          "label": "benchmark recall",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 32770
+        },
+        {
+          "label": "dispatch writer",
+          "files": [
+            "skills/story-long-write/references/agent-calls.md"
+          ],
+          "budget": 33060
+        },
+        {
+          "label": "first-chapter init or tracking error",
+          "files": [
+            "skills/story-long-write/references/tracking-protocol.md"
+          ],
+          "budget": 35520
+        }
+      ],
+      "stacking": {
+        "budget": 45390,
+        "slots": [
+          [
+            "benchmark recall"
+          ],
+          [
+            "dispatch writer"
+          ],
+          [
+            "first-chapter init or tracking error"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Long-form major revision and rework (main session)",
+      "files": [
+        "skills/story-long-write/SKILL.md",
+        "skills/story-long-write/references/flow-revision.md",
+        "skills/story-long-write/references/flow-drafting.md#Prose Craft and Mobile-Serial Pacing",
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form major revision and rework.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 30650
+        },
+        {
+          "label": "dispatch writer to rewrite",
+          "files": [
+            "skills/story-long-write/references/agent-calls.md"
+          ],
+          "budget": 35730
+        },
+        {
+          "label": "tracking error",
+          "files": [
+            "skills/story-long-write/references/tracking-protocol.md"
+          ],
+          "budget": 38190
+        }
+      ],
+      "stacking": {
+        "budget": 43270,
+        "slots": [
+          [
+            "dispatch writer to rewrite"
+          ],
+          [
+            "tracking error"
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Long-form project start and setting (story-architect task pack)",
+      "files": [
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form project start and setting task pack assembled for story-architect (generated brief included).",
+      "agent": "skills/story-setup/references/templates/agents/story-architect.md",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 20490
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 25280
+        }
+      ],
+      "generated": [
+        {
+          "script": "skills/story-long-write/scripts/build_architect_brief.js",
+          "args": [
+            "--task",
+            "world",
+            "--rules-only"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Long-form volume outline (story-architect task pack)",
+      "files": [
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form volume-outline task pack assembled for story-architect (generated brief included).",
+      "agent": "skills/story-setup/references/templates/agents/story-architect.md",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 19440
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 24220
+        }
+      ],
+      "generated": [
+        {
+          "script": "skills/story-long-write/scripts/build_architect_brief.js",
+          "args": [
+            "--task",
+            "volume",
+            "--rules-only"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Long-form chapter outline batch (story-architect task pack)",
+      "files": [
+        "skills/story-long-write/references/genre-styles/dark-romance.md"
+      ],
+      "why": "Long-form batch chapter-outline task pack assembled for story-architect (generated brief included).",
+      "agent": "skills/story-setup/references/templates/agents/story-architect.md",
+      "branches": [
+        {
+          "label": "first batch including first 3 chapters (heaviest pack)",
+          "files": [],
+          "budget": 27290
+        },
+        {
+          "label": "with benchmark",
+          "files": [
+            "skills/story-long-write/references/benchmark-recall.md"
+          ],
+          "budget": 32080
+        }
+      ],
+      "generated": [
+        {
+          "script": "skills/story-long-write/scripts/build_architect_brief.js",
+          "args": [
+            "--task",
+            "outline",
+            "--chapters",
+            "1-10",
+            "--rules-only"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "story-architect without a task pack (long / short profile)",
+      "files": [
+        "skills/story-setup/references/agent-references/agent-reference-profiles.md"
+      ],
+      "why": "Story-architect without a task pack: profile contract plus one profile's references.",
+      "agent": "skills/story-setup/references/templates/agents/story-architect.md",
+      "branches": [
+        {
+          "label": "long-form project start and volume structure",
+          "files": [
+            "skills/story-setup/references/agent-references/long-architect-rules.md",
+            "skills/story-setup/references/agent-references/flow-opening-plan.md",
+            "skills/story-setup/references/agent-references/genre-readers.md",
+            "skills/story-setup/references/agent-references/genre-styles/dark-romance.md"
+          ],
+          "budget": 41240
+        },
+        {
+          "label": "long-form chapter outline and structure review",
+          "files": [
+            "skills/story-setup/references/agent-references/long-architect-rules.md",
+            "skills/story-setup/references/agent-references/flow-outline.md",
+            "skills/story-setup/references/agent-references/agent-quality.md",
+            "skills/story-setup/references/agent-references/long-quality.md"
+          ],
+          "budget": 37900
+        },
+        {
+          "label": "short-form review (short profile)",
+          "files": [
+            "skills/story-setup/references/agent-references/agent-quality.md",
+            "skills/story-setup/references/agent-references/short-quality.md",
+            "skills/story-setup/references/agent-references/short-deslop.md"
+          ],
+          "budget": 19890
+        }
+      ]
+    },
+    {
+      "label": "Prose writing (narrative-writer call)",
+      "files": [],
+      "why": "Narrative-writer prose drafting: long-form (genre pack plus writer rules) or short-form.",
+      "agent": "skills/story-setup/references/templates/agents/narrative-writer.md",
+      "branches": [
+        {
+          "label": "long-form standard (including heaviest genre pack)",
+          "files": [
+            "skills/story-setup/references/agent-references/long-writer-rules.md",
+            "skills/story-setup/references/agent-references/flow-drafting.md#Prose Craft and Mobile-Serial Pacing",
+            "skills/story-setup/references/agent-references/genre-styles/dark-romance.md"
+          ],
+          "budget": 28500
+        },
+        {
+          "label": "short-form prose",
+          "files": [
+            "skills/story-setup/references/agent-references/format-and-structure.md",
+            "skills/story-setup/references/agent-references/short-deslop.md"
+          ],
+          "budget": 20110
+        }
+      ]
+    },
+    {
+      "label": "Character design and dialogue (character-designer call)",
+      "files": [],
+      "why": "Character-designer tasks: long-form cards, dialogue review, or short-form characters.",
+      "agent": "skills/story-setup/references/templates/agents/character-designer.md",
+      "branches": [
+        {
+          "label": "long-form protagonist and supporting cast cards",
+          "files": [
+            "skills/story-setup/references/agent-references/flow-opening-plan.md"
+          ],
+          "budget": 21150
+        },
+        {
+          "label": "long-form dialogue and review",
+          "files": [
+            "skills/story-setup/references/agent-references/flow-drafting.md#Prose Craft and Mobile-Serial Pacing"
+          ],
+          "budget": 14780
+        },
+        {
+          "label": "short-form character concept, dialogue and review",
+          "files": [
+            "skills/story-setup/references/agent-references/short-deslop.md",
+            "skills/story-setup/references/agent-references/format-and-structure.md"
+          ],
+          "budget": 17010
+        }
+      ]
+    },
+    {
+      "label": "External research (story-researcher call)",
+      "files": [],
+      "why": "Story-researcher external research calls.",
+      "agent": "skills/story-setup/references/templates/agents/story-researcher.md",
+      "budget": 10050
+    },
+    {
+      "label": "Main entry routing (story)",
+      "files": [
+        "skills/story/SKILL.md"
+      ],
+      "why": "Story main-entry routing, optionally with the workbench/update reference.",
+      "branches": [
+        {
+          "label": "standard routing",
+          "files": [],
+          "budget": 10210
+        },
+        {
+          "label": "workbench and version updates",
+          "files": [
+            "skills/story/references/dashboard-and-update.md"
+          ],
+          "budget": 14300
+        }
+      ]
+    },
+    {
+      "label": "Writer deslop review (narrative-writer review call)",
+      "files": [
+        "skills/story-setup/references/agent-references/style-resolution.md",
+        "skills/story-setup/references/agent-references/deslop-guide.md",
+        "skills/story-setup/references/agent-references/banned-words.md"
+      ],
+      "why": "Narrative-writer deslop review calls for long or short.",
+      "agent": "skills/story-setup/references/templates/agents/narrative-writer.md",
+      "branches": [
+        {
+          "label": "long-form or standalone rewrite",
+          "files": [],
+          "budget": 22460
+        },
+        {
+          "label": "short-form",
+          "files": [
+            "skills/story-setup/references/agent-references/format-and-structure.md",
+            "skills/story-setup/references/agent-references/short-deslop.md"
+          ],
+          "budget": 31940
+        }
+      ]
+    },
+    {
+      "label": "Review full/lean in the main session",
+      "files": [
+        "skills/story-review/SKILL.md",
+        "skills/story-review/references/style-resolution.md",
+        "skills/story-review/references/agent-prompts.md",
+        "skills/story-review/references/quality-rubric.md"
+      ],
+      "why": "Full/lean review in the main session: generic rubric, platform rubrics, short deslop, tracking, or batch review.",
+      "branches": [
+        {
+          "label": "generic rubric",
+          "files": [],
+          "budget": 28220
+        },
+        {
+          "label": "web-serial platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md"
+          ],
+          "budget": 29900
+        },
+        {
+          "label": "ku-commercial platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/ku-commercial.md"
+          ],
+          "budget": 29900
+        },
+        {
+          "label": "general platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/general.md"
+          ],
+          "budget": 29680
+        },
+        {
+          "label": "short thriller rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/thriller-short.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 31740
+        },
+        {
+          "label": "short literary rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/literary-short.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 31900
+        },
+        {
+          "label": "short web-serial rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 31950
+        },
+        {
+          "label": "long-form ending and tracking maintenance",
+          "files": [
+            "skills/story-review/references/review-tracking.md"
+          ],
+          "budget": 31990
+        },
+        {
+          "label": "batch review (platform rubric + tracking)",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md",
+            "skills/story-review/references/review-tracking.md",
+            "skills/story-review/references/batch-review.md"
+          ],
+          "budget": 35000
+        }
+      ]
+    },
+    {
+      "label": "Review solo (single-session review)",
+      "files": [
+        "skills/story-review/SKILL.md",
+        "skills/story-review/references/style-resolution.md",
+        "skills/story-review/references/solo.md",
+        "skills/story-review/references/quality-rubric.md"
+      ],
+      "why": "Solo review in the main session: generic rubric, platform rubrics, short deslop, or batch review.",
+      "branches": [
+        {
+          "label": "generic rubric",
+          "files": [],
+          "budget": 24250
+        },
+        {
+          "label": "web-serial platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md"
+          ],
+          "budget": 25930
+        },
+        {
+          "label": "ku-commercial platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/ku-commercial.md"
+          ],
+          "budget": 25930
+        },
+        {
+          "label": "general platform rubric",
+          "files": [
+            "skills/story-review/references/rubrics/general.md"
+          ],
+          "budget": 25720
+        },
+        {
+          "label": "short thriller rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/thriller-short.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 27780
+        },
+        {
+          "label": "short literary rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/literary-short.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 27930
+        },
+        {
+          "label": "short web-serial rubric + selling-point protection",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md",
+            "skills/story-review/references/short-deslop.md"
+          ],
+          "budget": 27980
+        },
+        {
+          "label": "batch review (short platform rubric + selling-point protection)",
+          "files": [
+            "skills/story-review/references/rubrics/web-serial.md",
+            "skills/story-review/references/short-deslop.md",
+            "skills/story-review/references/batch-review.md"
+          ],
+          "budget": 30010
+        }
+      ]
+    },
+    {
+      "label": "Deslop main session",
+      "files": [
+        "skills/story-deslop/SKILL.md",
+        "skills/story-deslop/references/style-resolution.md",
+        "skills/story-deslop/references/deslop-guide.md",
+        "skills/story-deslop/references/banned-words.md"
+      ],
+      "why": "Deslop main session for long or short prose.",
+      "branches": [
+        {
+          "label": "long-form or standalone rewrite",
+          "files": [],
+          "budget": 21410
+        },
+        {
+          "label": "short-form (includes selling-point protection)",
+          "files": [
+            "skills/story-deslop/references/short-deslop.md"
+          ],
+          "budget": 23460
+        }
+      ]
+    },
+    {
+      "label": "Import: confirm source and scope",
+      "files": [
+        "skills/story-import/SKILL.md"
+      ],
+      "why": "Import: confirm source and scope.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 9290
+        }
+      ]
+    },
+    {
+      "label": "Import: deep analysis (import part + deconstruction entry)",
+      "files": [
+        "skills/story-import/SKILL.md",
+        "skills/story-import/references/deep-analysis.md",
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/pipeline-ops.md"
+      ],
+      "why": "Import: deep analysis entry for import plus deconstruction.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 39920
+        }
+      ]
+    },
+    {
+      "label": "Import: structure migration",
+      "files": [
+        "skills/story-import/SKILL.md"
+      ],
+      "why": "Import: structure migration for long or short.",
+      "branches": [
+        {
+          "label": "long-form",
+          "files": [
+            "skills/story-import/references/structure-mapping-long.md"
+          ],
+          "budget": 22260
+        },
+        {
+          "label": "short-form",
+          "files": [
+            "skills/story-import/references/structure-mapping-short.md"
+          ],
+          "budget": 16790
+        }
+      ]
+    },
+    {
+      "label": "Import: tracking initialization",
+      "files": [
+        "skills/story-import/SKILL.md",
+        "skills/story-import/references/import-tracking.md"
+      ],
+      "why": "Import: tracking initialization (character-state-reverse and tracking-initialization live in import-tracking.md).",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 14690
+        }
+      ]
+    },
+    {
+      "label": "Import: report and activation",
+      "files": [
+        "skills/story-import/SKILL.md",
+        "skills/story-import/references/import-report.md"
+      ],
+      "why": "Import: reporting and activation.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 12710
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 0-1 opening three chapters",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/stage1-golden-chapters.md"
+      ],
+      "why": "Long deconstruction stages 0-1: opening three chapters.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 26660
+        },
+        {
+          "label": "chapter numbers mismatch",
+          "files": [
+            "skills/story-long-analyze/references/pipeline-ops.md"
+          ],
+          "budget": 33170
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 2 batch extraction",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/pipeline-ops.md"
+      ],
+      "why": "Long deconstruction stage 2: per-batch extraction.",
+      "branches": [
+        {
+          "label": "hand to subagent",
+          "files": [],
+          "budget": 25980
+        },
+        {
+          "label": "main session writes batch itself",
+          "files": [
+            "skills/story-long-analyze/references/stage2-extraction.md"
+          ],
+          "budget": 32990
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 3 plot and pacing",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/synthesis-inputs.md",
+        "skills/story-long-analyze/references/stage3-plot-rhythm.md"
+      ],
+      "why": "Long deconstruction stage 3: plot and rhythm.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 34890
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 4 characters and settings",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/synthesis-inputs.md",
+        "skills/story-long-analyze/references/stage4-characters-settings.md"
+      ],
+      "why": "Long deconstruction stage 4: characters and settings.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 26420
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 5 main report",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/synthesis-inputs.md",
+        "skills/story-long-analyze/references/stage5-report.md"
+      ],
+      "why": "Long deconstruction stage 5: main report.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 25220
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction Stage 6 style",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md",
+        "skills/story-long-analyze/references/style-profile-generator.md"
+      ],
+      "why": "Long deconstruction stage 6: style profile.",
+      "branches": [
+        {
+          "label": "standard",
+          "files": [],
+          "budget": 27190
+        }
+      ]
+    },
+    {
+      "label": "Long deconstruction after all stages and gap enhancement",
+      "files": [
+        "skills/story-long-analyze/SKILL.md",
+        "skills/story-long-analyze/references/author-facing.md"
+      ],
+      "why": "Long deconstruction after all stages: completion checks and gap enhancement (final-checks lives in pipeline-ops.md).",
+      "branches": [
+        {
+          "label": "fill missing Stage 3-6 artifacts only",
+          "files": [],
+          "budget": 19470
+        },
+        {
+          "label": "final checks or supplement summaries",
+          "files": [
+            "skills/story-long-analyze/references/pipeline-ops.md"
+          ],
+          "budget": 25980
+        }
+      ]
+    }
+  ],
+  "path_ceiling": {
+    "limit": 35000,
+    "exempt": [
+      "Import: deep analysis (import part + deconstruction entry)",
+      "Long-form chapter outline creation (main session)",
+      "Long-form major revision and rework (main session)",
+      "Long-form project start, settings and volume outline (main session)",
+      "Long-form single chapter and daily updates (main session)",
+      "Publishing preparation",
+      "Short deconstruction Stages 2-3",
+      "Short deconstruction Stages 4-6",
+      "Writing environment deployment (story-setup)",
+      "story-architect without a task pack (long / short profile)"
+    ],
+    "why": "v0.8.2: each role's per-call load (including conditional branches and registered stacking combinations) stays under 35K. Project start splits at author checkpoints; heavy moments start a new context. English-market re-base: the paths listed in exempt are still measured and individually budgeted to actual English content, but their translated per-call loads exceed the 35K ceiling, so they remain exempt until the prose is trimmed or the ceiling is revisited."
+  }
+}

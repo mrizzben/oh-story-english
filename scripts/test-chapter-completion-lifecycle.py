@@ -1,0 +1,519 @@
+#!/usr/bin/env python3
+"""Runtime E2E for check, commit, and accept-current-length."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _test_helpers import (
+    LONG_WRITE_SCRIPTS,
+    count_fixture_words,
+    english_filler,
+    make_tracking_init,
+    make_tracking_position,
+    make_tracking_tx,
+    read_json,
+    read_text,
+    run_node,
+    run_node_json,
+    write_json,
+    write_text,
+)
+from _test_helpers import (
+    REPO_ROOT as ROOT,
+)
+
+STORYCTL = LONG_WRITE_SCRIPTS / "storyctl.js"
+TRACKING = LONG_WRITE_SCRIPTS / "tracking_commit.js"
+BUILD_PROMPT = LONG_WRITE_SCRIPTS / "build_writer_prompt.js"
+
+
+def position() -> dict[str, object]:
+    return make_tracking_position(volume="Volume 1", start=1, story_time="same day", scene="Editing room")
+
+
+def initial_document() -> dict[str, object]:
+    return make_tracking_init(
+        book_title="Final Loop Test",
+        position=position(),
+        long_term_constraints=["Write only approved content."],
+    )
+
+
+def transaction(chapter: int, revision: int) -> dict[str, object]:
+    return make_tracking_tx(
+        chapter,
+        expected_revision=revision,
+        chapter_title=f"Loop Test · {chapter}",
+        result=f"Chapter {chapter} complete.",
+        position=position(),
+        long_term_constraints=["Write only approved content."],
+        next_commitment="Continue the approved plot.",
+    )
+
+
+def copy_runtime(directory: Path) -> Path:
+    directory.mkdir()
+    for name in ("storyctl.js", "wordcount_core.js", "tracking_commit.js", "long_write_utils.js"):
+        shutil.copy2(STORYCTL.parent / name, directory / name)
+    return directory
+
+
+class FinalChapterFlowTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory(prefix="final-wordcount-flow-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.project = self.root / "book"
+        self.project.mkdir()
+        self.run_tracking("init", initial_document())
+
+    def write_input(self, label: str, document: dict[str, object]) -> Path:
+        return write_json(self.root / f"{label}-{os.urandom(4).hex()}.json", document)
+
+    def run_script(
+        self, script: Path, *args: object, expect: int = 0, env: dict[str, str] | None = None
+    ) -> dict[str, object]:
+        return run_node_json(script, *args, cwd=ROOT, env=env, expect=expect, last_line=True)
+
+    def run_tracking(self, command: str, document: dict[str, object]) -> dict[str, object]:
+        return self.run_script(TRACKING, command, "--project", self.project, "--input", self.write_input(command, document))
+
+    def run_chapter(
+        self, command: str, chapter: int, *, document: dict[str, object] | None = None, expect: int = 0,
+        extra: list[str] | None = None, env: dict[str, str] | None = None, script: Path = STORYCTL,
+    ) -> dict[str, object]:
+        args: list[object] = ["chapter", command, "--project", self.project, "--chapter", chapter, *(extra or [])]
+        if document is not None:
+            args.extend(["--input", self.write_input(f"chapter-{chapter}", document)])
+        return self.run_script(script, *args, expect=expect, env=env)
+
+    def state(self) -> dict[str, object]:
+        return read_json(self.project / "tracking/_tracking-state.json")
+
+    def write_contract(
+        self,
+        chapter: int,
+        actual: int,
+        *,
+        target: int = 1000,
+        blocking: bool = False,
+        review_prefix: str = "",
+        extra: str = "",
+    ) -> None:
+        write_text(
+            self.project / "outline" / f"chapter-{chapter:03d}.md",
+            f"- Word target: {target} words\n- Word metric: visible_words_v1\n{extra}\n"
+            "| # | Beat (who does what) | Purpose |\n|---|---|---|\n"
+            "| 1 | Ethan completes a review | Advance |\n",
+        )
+        prefix = "As an AI, I cannot continue writing this content. " if blocking else review_prefix
+        prefix_words = count_fixture_words(prefix)
+        fill = max(0, actual - prefix_words)
+        prefix_part = prefix if not prefix or prefix[-1].isspace() else prefix + " "
+        body_text = f"# Chapter {chapter}\n{prefix_part}{english_filler(fill)}"
+        if not body_text.endswith("\n"):
+            body_text += "\n"
+        write_text(self.project / "manuscript" / f"chapter-{chapter:03d}-test.md", body_text)
+
+    def test_fix_punctuation_normalizes_body_before_the_single_check(self) -> None:
+        self.write_contract(1, 1000)
+        body = self.project / "manuscript/chapter-001-test.md"
+        write_text(
+            body,
+            read_text(body).replace("records exactly", "records...exactly--ten", 1),
+        )
+        plain = self.run_chapter("check", 1, expect=1)
+        self.assertEqual(plain["status"], "blocked")
+        self.assertEqual(plain["quality"]["status"], "fail")
+        self.assertNotIn("punctuation_fixed", plain)
+        fixed = self.run_chapter("check", 1, extra=["--fix-punctuation"])
+        self.assertTrue(fixed["punctuation_fixed"])
+        self.assertEqual(fixed["quality"]["status"], "pass")
+        fixed_text = read_text(body)
+        self.assertNotIn("...", fixed_text)
+        self.assertNotIn("--", fixed_text)
+        self.assertFalse(self.run_chapter("check", 1, extra=["--fix-punctuation"])["punctuation_fixed"])
+
+    def test_complete_user_flow_without_persisted_approval_state(self) -> None:
+        # Checkpoint is pure: one call changes neither tracking state nor prose.
+        segment = write_text(self.root / "segment.md", "# First Half\n" + "word " * 500)
+        before = self.state()
+        checkpoint = self.run_script(STORYCTL, "wordcount", "checkpoint", "--file", segment, "--target", "1000")
+        self.assertEqual(checkpoint["remaining_user_range"], {"min": 350, "max": 650})
+        self.assertEqual(self.state(), before)
+
+        # 1: length and blocking quality pass -> normal commit.
+        self.write_contract(1, 1000)
+        checked = self.run_chapter("check", 1)
+        self.assertEqual(checked["quality"]["status"], "pass")
+        self.assertEqual(checked["available_actions"], ["commit"])
+        committed = self.run_chapter("commit", 1, document=transaction(1, self.state()["state_revision"]))
+        self.assertTrue(committed["tracking_committed"])
+        self.assertEqual(committed["state_revision"], self.state()["state_revision"])
+        self.assertEqual(committed["state_revision"], 1)
+
+        # 2: under never auto-commits; accept re-reads changed body and target, then commits once.
+        self.write_contract(2, 800)
+        checked = self.run_chapter("check", 2)
+        self.assertEqual(
+            checked["available_actions"],
+            ["accept-current-length", "revise-outline-or-target", "discard"],
+        )
+        self.assertIsNone(checked["compression"])
+        self.assertEqual(checked["state_revision"], self.state()["state_revision"])
+        rejected = self.run_chapter(
+            "commit", 2, document=transaction(2, self.state()["state_revision"]), expect=2
+        )
+        self.assertIn("outside the user band", rejected["message"])
+        self.assertEqual(rejected["error_code"], "LENGTH_OUT_OF_BAND")
+        self.assertEqual(self.state()["last_committed_chapter"], 1)
+        self.write_contract(2, 801, target=1100)
+        accepted = self.run_chapter(
+            "accept-current-length", 2, document=transaction(2, self.state()["state_revision"])
+        )
+        self.assertTrue(accepted["tracking_committed"])
+        record = self.state()["wordcount_records"]["2"]
+        self.assertEqual((record["target"], record["actual"], record["status"]), (1100, 801, "under"))
+        self.assertEqual(record["resolution"], "accepted_current_length")
+
+        # 3: over offers exactly one net-delete pass with deterministic removal ranges.
+        self.write_contract(3, 1200)
+        checked = self.run_chapter("check", 3)
+        self.assertEqual(checked["length"]["status"], "over")
+        self.assertEqual(
+            checked["available_actions"],
+            ["compress-once", "accept-current-length", "revise-outline-or-target", "discard"],
+        )
+        self.assertEqual(
+            checked["compression"],
+            {
+                "mode": "single_pass_remove_only",
+                "remove_to_internal_band": {"min": 80, "max": 320},
+                "remove_to_user_band": {"min": 50, "max": 350},
+            },
+        )
+        rejected = self.run_chapter(
+            "commit", 3, document=transaction(3, self.state()["state_revision"]), expect=2
+        )
+        self.assertIn("outside the user band", rejected["message"])
+        self.assertEqual(self.state()["last_committed_chapter"], 2)
+
+        # Simulate the one allowed compression pass; a fresh check now enters the band and commits.
+        self.write_contract(3, 1100)
+        checked = self.run_chapter("check", 3)
+        self.assertEqual(checked["length"]["status"], "internal_pass")
+        self.assertEqual(checked["available_actions"], ["commit"])
+        self.assertIsNone(checked["compression"])
+        self.run_chapter("commit", 3, document=transaction(3, self.state()["state_revision"]))
+
+        # 4: blocking quality failure cannot commit; after an explicit quality fix, next chapter proceeds.
+        self.write_contract(4, 1200, blocking=True)
+        failed = self.run_chapter("check", 4, expect=1)
+        self.assertEqual(failed["status"], "blocked")
+        self.assertEqual(failed["quality"]["status"], "fail")
+        self.assertEqual(failed["available_actions"], [])
+        self.assertIsNone(failed["compression"])
+        blocked = self.run_chapter(
+            "commit", 4, document=transaction(4, self.state()["state_revision"]), expect=2
+        )
+        self.assertIn("blocking quality", blocked["message"])
+        self.assertEqual((blocked["status"], blocked["error_code"]), ("error", "QUALITY_BLOCKED"))
+        self.assertEqual(self.state()["last_committed_chapter"], 3)
+        self.write_contract(4, 1000)
+        self.run_chapter("commit", 4, document=transaction(4, self.state()["state_revision"]))
+
+        state = self.state()
+        self.assertEqual(state["last_committed_chapter"], 4)
+        self.assertEqual(set(state["wordcount_records"]), {"1", "2", "3", "4"})
+        self.assertNotIn("wordcount_events", state)
+        self.assertNotIn("wordcount_policy", state)
+
+    def test_author_range_from_outline_or_flags_replaces_the_default_band(self) -> None:
+        # 1080 words against target 1200: the default ±12% internal band (1056 and up) says internal_pass,
+        # but the author's 1100-1300 range says under.
+        self.write_contract(1, 1080, target=1200, extra="- Word range: 1100-1300\n")
+        checked = self.run_chapter("check", 1)
+        self.assertEqual(checked["length"]["status"], "under")
+        self.assertEqual(checked["length"]["band_source"], "author")
+        self.assertEqual(checked["status"], "needs_decision")
+        # A CLI range takes priority over the outline; committing inside the author range records author_range.
+        widened = ["--min-chars", "1000", "--max-chars", "1300"]
+        self.assertEqual(self.run_chapter("check", 1, extra=widened)["status"], "ready")
+        self.run_chapter("commit", 1, document=transaction(1, self.state()["state_revision"]), extra=widened)
+        record = self.state()["wordcount_records"]["1"]
+        self.assertEqual(record["author_range"], {"min": 1000, "max": 1300})
+        self.assertEqual(record["status"], "internal_pass")
+        self.run_script(TRACKING, "check", "--project", self.project)
+        # Removal words for an over-length chapter are also calculated from the author range.
+        self.write_contract(2, 1400, target=1200, extra="- Word range: 1100-1300\n")
+        over = self.run_chapter("check", 2)
+        self.assertEqual(over["compression"]["remove_to_user_band"], {"min": 100, "max": 300})
+        self.assertEqual(over["compression"]["remove_to_internal_band"], {"min": 100, "max": 300})
+
+    def test_accept_current_length_enforces_floor_and_accepts_over_length(self) -> None:
+        self.write_contract(1, 289, target=1000)
+        refused = self.run_chapter(
+            "accept-current-length", 1, document=transaction(1, self.state()["state_revision"]), expect=2
+        )
+        self.assertEqual((refused["status"], refused["error_code"]), ("error", "BELOW_ACCEPT_FLOOR"))
+        self.assertEqual(self.state()["last_committed_chapter"], 0)
+        self.run_chapter(
+            "accept-current-length", 1, document=transaction(1, self.state()["state_revision"]), extra=["--force"]
+        )
+        self.assertEqual(self.state()["wordcount_records"]["1"]["actual"], 289)
+
+        # Over-length chapters still get compress-once guidance, but accept-current-length no longer hard-stops on a SHA-256 baseline.
+        self.write_contract(2, 1400)
+        checked = self.run_chapter("check", 2)
+        self.assertEqual(checked["available_actions"][0], "compress-once")
+        self.assertEqual(checked["compression"]["remove_to_user_band"], {"min": 250, "max": 550})
+        accepted = self.run_chapter(
+            "accept-current-length", 2, document=transaction(2, self.state()["state_revision"])
+        )
+        self.assertTrue(accepted["tracking_committed"])
+        self.assertEqual(self.state()["wordcount_records"]["2"]["actual"], 1400)
+
+    def test_missing_detector_is_a_tool_error_not_a_prose_finding(self) -> None:
+        self.write_contract(1, 1000)
+        runtime = copy_runtime(self.root / "missing-detectors")
+        checked = self.run_script(runtime / "storyctl.js", "chapter", "check", "--project", self.project, "--chapter", "1", expect=3)
+        self.assertEqual(checked["status"], "tool_unavailable")
+        self.assertEqual(checked["quality"]["status"], "unavailable")
+        self.assertEqual(checked["quality"]["blocking_findings"], [])
+        self.assertIn("missing", checked["quality"]["tool_errors"][0]["message"])
+        self.assertEqual(checked["length"]["status"], "internal_pass")
+        refused = self.run_script(
+            runtime / "storyctl.js", "chapter", "commit", "--project", self.project, "--chapter", "1",
+            "--input", self.write_input("chapter-1-missing", transaction(1, self.state()["state_revision"])),
+            expect=3,
+        )
+        self.assertEqual((refused["schema"], refused["error_code"]), ("story-chapter-error/v1", "TOOL_UNAVAILABLE"))
+
+    def test_findings_pass_through_and_semantic_advisories_are_counted(self) -> None:
+        # Run real storyctl with stub detectors: findings pass through verbatim, and a missing review defaults to semantic.
+        runtime = copy_runtime(self.root / "runtime")
+        findings = [
+            {"type": "voice", "severity": "advisory", "review": "semantic", "line": 1},
+            {"type": "space", "severity": "advisory", "review": "mechanical", "line": 2},
+            {"type": "legacy", "severity": "advisory", "line": 3},
+        ]
+        (runtime / "check-ai-patterns.js").write_text(
+            f"process.stdout.write(JSON.stringify({{findings: {json.dumps(findings)}}}))\n", encoding="utf-8"
+        )
+        # Degeneration advisories (suspected meta leak) carry no review: they are not AI-sounding and do not trigger semantic review.
+        degeneration = [{"type": "meta-leak", "severity": "advisory", "line": 4}]
+        (runtime / "check-degeneration.js").write_text(
+            f"process.stdout.write(JSON.stringify({{findings: {json.dumps(degeneration)}}}))\n", encoding="utf-8"
+        )
+        for name in ("normalize-punctuation.js", "check-outline-copy.js"):
+            (runtime / name).write_text("process.exit(0)\n", encoding="utf-8")
+        self.write_contract(1, 1000)
+        checked = self.run_script(runtime / "storyctl.js", "chapter", "check", "--project", self.project, "--chapter", "1")
+        self.assertEqual(
+            checked["quality"]["advisories"],
+            [{"source": "ai-pattern", **row} for row in findings]
+            + [{"source": "degeneration", **row, "review": "mechanical"} for row in degeneration],
+        )
+        self.assertEqual(checked["quality"]["semantic_advisories"], 2)
+        self.assertEqual(checked["status"], "ready")
+
+    def test_revision_goes_through_storyctl_and_remeasures_the_body(self) -> None:
+        self.write_contract(1, 1000)
+        self.run_chapter("commit", 1, document=transaction(1, self.state()["state_revision"]))
+        self.write_contract(1, 950)
+        draft = self.run_script(TRACKING, "draft", "--project", self.project, "--chapter", "1")
+        self.assertEqual(draft["mode"], "revision")
+        committed = self.run_script(STORYCTL, "chapter", "commit", "--project", self.project, "--chapter", "1", "--input", draft["draft"])
+        self.assertEqual(committed["mode"], "revision")
+        self.assertEqual(committed["work_dir_removed"], ".story/work/chapter-001")
+        self.assertEqual(self.state()["wordcount_records"]["1"]["actual"], 950)
+        self.assertIn("Chapter 1 complete.", (self.project / "tracking/chapter-records/chapter-001.md").read_text(encoding="utf-8"))
+
+    def test_workspace_root_with_active_book_works_like_the_book_dir(self) -> None:
+        # Passing the workspace root holding .active-book to --project must resolve to that book in all three scripts.
+        (self.root / ".active-book").write_text("book\n", encoding="utf-8")
+        self.write_contract(1, 1000)
+        document = transaction(1, self.state()["state_revision"])
+        committed = self.run_script(
+            STORYCTL, "chapter", "commit", "--project", self.root, "--chapter", "1",
+            "--input", self.write_input("chapter-1", document),
+        )
+        self.assertTrue(committed["tracking_committed"])
+        self.assertEqual(self.state()["last_committed_chapter"], 1)
+        for script, args in (
+            (TRACKING, ["check"]),
+            (TRACKING, ["draft", "--chapter", "2", "--force"]),
+            (STORYCTL, ["chapter", "check", "--chapter", "1"]),
+            (BUILD_PROMPT, ["--chapter", "1"]),
+        ):
+            outputs = [
+                (p.returncode, p.stdout, p.stderr)
+                for p in (run_node(script, *args, "--project", proj, cwd=ROOT) for proj in (self.project, self.root))
+            ]
+            self.assertEqual(outputs[0], outputs[1], (script.name, args))
+
+    def test_active_book_pointing_outside_the_workspace_names_the_fix(self) -> None:
+        write_text(self.root / ".active-book", "../elsewhere\n")
+        completed = run_node(TRACKING, "check", "--project", self.root, cwd=ROOT)
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("pass the book directory directly to --project", completed.stderr)
+
+    def test_chapter_work_dir_survives_failure_and_is_removed_after_commit(self) -> None:
+        work = self.project / ".story/work/chapter-001"
+        memory = self.project / ".story/author-memory"
+        memory.mkdir(parents=True)
+        write_text(work / "first-half.md", "# First Half\n" + "word " * 400)
+        write_text(work / "writer_prompt.md", "prompt")
+        tracking_input = work / "tracking.json"
+
+        def commit(expect: int) -> dict[str, object]:
+            write_json(tracking_input, transaction(1, self.state()["state_revision"]))
+            return self.run_script(STORYCTL, "chapter", "commit", "--project", self.project, "--chapter", "1", "--input", tracking_input, expect=expect)
+
+        # A rejected commit keeps every scratch file so the same transaction can be rerun.
+        self.write_contract(1, 800)
+        rejected = commit(2)
+        self.assertIn("outside the user band", rejected["message"])
+        self.assertTrue(tracking_input.is_file())
+        self.assertTrue((work / "first-half.md").is_file())
+
+        self.write_contract(1, 1000)
+        committed = commit(0)
+        self.assertTrue(committed["tracking_committed"])
+        self.assertEqual(committed["work_dir_removed"], ".story/work/chapter-001")
+        self.assertFalse(work.exists())
+        self.assertFalse((self.project / ".story/work").exists())
+        # Book-level author memory shares .story/ and must never be touched.
+        self.assertTrue(memory.is_dir())
+        self.assertEqual(sorted(path.name for path in (self.project / "manuscript").iterdir()), ["chapter-001-test.md"])
+
+        # No work dir for the next chapter is simply reported as nothing to remove.
+        self.write_contract(2, 1000)
+        second = self.run_chapter("commit", 2, document=transaction(2, self.state()["state_revision"]))
+        self.assertIsNone(second["work_dir_removed"])
+
+    def test_review_and_ack_soft_gate_for_style_and_borderline_length(self) -> None:
+        # Use stub detectors so this test exercises storyctl's review/ack/length gate without depending on detector heuristics.
+        runtime = copy_runtime(self.root / "ack-runtime")
+        (runtime / "check-ai-patterns.js").write_text(
+            'const fs = require("fs");\n'
+            'const text = fs.readFileSync(String(process.argv[process.argv.length - 1]), "utf8");\n'
+            'const findings = (text.match(/—/g) || []).length >= 10 ? [\n'
+            '  { type: "em-dash", severity: "review_required", line: 2, message: "Too many em dashes", excerpt: "He turned—" },\n'
+            '  { type: "voice-contrast", severity: "review_required", line: 2, message: "Contrast template", excerpt: "quiet, yet" }\n'
+            '] : [];\n'
+            'process.stdout.write(JSON.stringify({ findings }));\n',
+            encoding="utf-8",
+        )
+        (runtime / "check-degeneration.js").write_text(
+            'const fs = require("fs");\n'
+            'const text = fs.readFileSync(String(process.argv[process.argv.length - 1]), "utf8");\n'
+            'const findings = text.includes("As an AI") ? [{ type: "meta-leak", severity: "blocking", line: 1, message: "AI refusal detected" }] : [];\n'
+            'process.stdout.write(JSON.stringify({ findings }));\n',
+            encoding="utf-8",
+        )
+        for name in ("normalize-punctuation.js", "check-outline-copy.js"):
+            (runtime / name).write_text("process.exit(0)\n", encoding="utf-8")
+        storyctl_runtime = runtime / "storyctl.js"
+
+        # 1. Stylistic review_required items: check exits 0 with status=review_required.
+        style_prefix = "He turned—the door was shut. " * 10 + "His voice was quiet, yet it held the room. She spoke softly, yet every number landed clear."
+        self.write_contract(1, 1000, review_prefix=style_prefix)
+        checked = self.run_chapter("check", 1, expect=0, script=storyctl_runtime)
+        self.assertEqual(checked["status"], "review_required")
+        self.assertEqual(checked["quality"]["status"], "review_required")
+        self.assertEqual(checked["quality"]["blocking_findings"], [])
+        rule_ids = {item["rule_id"] for item in checked["review_required_items"]}
+        self.assertEqual(rule_ids, {"em-dash", "voice-contrast"})
+        self.assertIn("--ack", checked["review_guidance"])
+
+        # --plain output clearly lists rule IDs, line numbers, excerpts, and --ack instructions.
+        plain_proc = run_node(storyctl_runtime, "chapter", "check", "--project", self.project, "--chapter", "1", "--plain", cwd=ROOT)
+        self.assertEqual(plain_proc.returncode, 0, plain_proc.stderr)
+        self.assertIn("[em-dash]", plain_proc.stdout)
+        self.assertIn("[voice-contrast]", plain_proc.stdout)
+        self.assertIn("line 2", plain_proc.stdout)
+        self.assertIn("--ack <rule-id>:<short reason>", plain_proc.stdout)
+
+        # Commit without --ack fails with structured REVIEW_ACK_REQUIRED and zero state mutation.
+        refused = self.run_chapter("commit", 1, document=transaction(1, self.state()["state_revision"]), expect=2, script=storyctl_runtime)
+        self.assertEqual(refused["error_code"], "REVIEW_ACK_REQUIRED")
+        self.assertEqual(set(refused["unacknowledged_rules"]), {"em-dash", "voice-contrast"})
+        self.assertEqual(self.state()["last_committed_chapter"], 0)
+
+        # Partial --ack still fails, listing the remaining unacknowledged rule.
+        partial = self.run_chapter(
+            "commit", 1, document=transaction(1, self.state()["state_revision"]),
+            extra=["--ack", "em-dash:dramatic pause"], expect=2, script=storyctl_runtime,
+        )
+        self.assertEqual(partial["error_code"], "REVIEW_ACK_REQUIRED")
+        self.assertEqual(partial["unacknowledged_rules"], ["voice-contrast"])
+
+        # Full repeatable --ack succeeds and emits acknowledged_reviews.
+        committed = self.run_chapter(
+            "commit", 1, document=transaction(1, self.state()["state_revision"]),
+            extra=["--ack", "em-dash:dramatic pause", "--ack", "voice-contrast:character contrast"],
+            script=storyctl_runtime,
+        )
+        self.assertTrue(committed["tracking_committed"])
+        acks_by_rule = {row["rule_id"]: row["reason"] for row in committed["acknowledged_reviews"]}
+        self.assertEqual(acks_by_rule, {"em-dash": "dramatic pause", "voice-contrast": "character contrast"})
+
+        # 2. --ack-all acknowledges all stylistic review_required items at once.
+        self.write_contract(2, 1000, review_prefix=style_prefix)
+        committed_all = self.run_chapter(
+            "commit", 2, document=transaction(2, self.state()["state_revision"]),
+            extra=["--ack-all", "Keep the chapter dialogue tone as written"],
+            script=storyctl_runtime,
+        )
+        self.assertTrue(committed_all["tracking_committed"])
+        self.assertEqual(
+            {row["rule_id"] for row in committed_all["acknowledged_reviews"]},
+            {"em-dash", "voice-contrast"},
+        )
+
+        # 3. --ack length:<reason> accepts borderline word count (50%-85% or >115%) without accept-current-length,
+        #    while <50% remains a hard BELOW_ACCEPT_FLOOR unless --force is passed.
+        self.write_contract(3, 800, target=1000)
+        len_ok = self.run_chapter(
+            "commit", 3, document=transaction(3, self.state()["state_revision"]),
+            extra=["--ack", "length:natural ending without padding"],
+            script=storyctl_runtime,
+        )
+        self.assertTrue(len_ok["tracking_committed"])
+        self.assertEqual(self.state()["wordcount_records"]["3"]["resolution"], "accepted_current_length")
+        self.assertEqual(len_ok["acknowledged_reviews"][0]["rule_id"], "length")
+
+        self.write_contract(4, 400, target=1000)
+        too_short = self.run_chapter(
+            "commit", 4, document=transaction(4, self.state()["state_revision"]),
+            extra=["--ack", "length:short trial chapter"], expect=2, script=storyctl_runtime,
+        )
+        self.assertEqual(too_short["error_code"], "BELOW_ACCEPT_FLOOR")
+        forced = self.run_chapter(
+            "commit", 4, document=transaction(4, self.state()["state_revision"]),
+            extra=["--ack", "length:author asked for a short chapter", "--force"],
+            script=storyctl_runtime,
+        )
+        self.assertTrue(forced["tracking_committed"])
+
+        # 4. Hard blocks (degeneration) can NEVER be bypassed with --ack or --ack-all.
+        self.write_contract(5, 1000, blocking=True)
+        hard_blocked = self.run_chapter(
+            "commit", 5, document=transaction(5, self.state()["state_revision"]),
+            extra=["--ack-all", "trying to bypass a hard failure"], expect=2, script=storyctl_runtime,
+        )
+        self.assertEqual(hard_blocked["error_code"], "QUALITY_BLOCKED")
+        self.assertEqual(self.state()["last_committed_chapter"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

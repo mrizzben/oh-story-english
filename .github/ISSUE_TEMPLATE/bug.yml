@@ -1,0 +1,154 @@
+name: Bug report
+description: Report a reproducible command, file, state or runtime failure
+title: "[Bug] "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the failed action and provide minimal reproduction steps with the full error message.
+
+        If the issue is the quality of generated prose (style, characters, pacing or AI flavor), use the "Output quality case" template instead. Usage and workflow questions belong in Discussions.
+
+  - type: input
+    id: version
+    attributes:
+      label: Oh Story version
+      description: See `skills/story/VERSION`; if using main, provide the commit SHA.
+      placeholder: e.g. 0.7.7 or a03f0a8
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Claude Code
+        - Codex
+        - OpenCode
+        - ZCode
+        - OpenClaw
+        - Reasonix
+        - Google Antigravity
+        - Generic agent / Web AI
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: runtime_version
+    attributes:
+      label: Runtime version
+      description: Give the CLI or client version; write "unknown" if you do not know.
+      placeholder: e.g. Codex 0.123.0
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: e.g. Claude Opus 4.6 / GPT-5 / GLM-5.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill used
+      multiple: true
+      options:
+        - story
+        - story-setup
+        - story-import
+        - story-long-write
+        - story-long-analyze
+        - story-long-scan
+        - story-short-write
+        - story-short-analyze
+        - story-short-scan
+        - story-deslop
+        - story-review
+        - story-cover
+        - browser-cdp
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating system
+      placeholder: e.g. Windows 11 / macOS 15.6 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Issue summary
+      description: Which action failed, and what impact did it have on you?
+      placeholder: After doing X, I expected Y, but got Z, causing...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction steps
+      description: Start from a known state and list commands, actions and required inputs step by step.
+      placeholder: |
+        1. In the ... directory, run ...
+        2. Select ...
+        3. Open ...
+        4. The failure appears ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options:
+        - Every time
+        - Most of the time
+        - Occasionally
+        - Happened once
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      placeholder: What should happen after the steps above?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      placeholder: What actually happened? Include the full error message, not just "it failed".
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots or minimal sample
+      description: Paste relevant logs in a code block; remove API keys, tokens, real names, unpublished manuscripts and other sensitive information.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submit checks
+      options:
+        - label: I searched existing issues and discussions and did not find the same problem.
+          required: true
+        - label: I removed API keys, tokens, personal information and manuscript content I do not want to share.
+          required: true
