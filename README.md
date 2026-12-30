@@ -19,14 +19,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zenstory-ai/oh-story/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/zenstory-ai/oh-story?style=flat-square&color=22D3EE&logo=github&logoColor=white&label=Stars"></a>
-  <a href="https://github.com/zenstory-ai/oh-story/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/zenstory-ai/oh-story?style=flat-square&color=081431&label=Release"></a>
+  <a href="https://github.com/mrizzben/oh-story-english/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/mrizzben/oh-story-english?style=flat-square&color=22D3EE&logo=github&logoColor=white&label=Stars"></a>
+  <a href="https://github.com/mrizzben/oh-story-english/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/mrizzben/oh-story-english?style=flat-square&color=081431&label=Release"></a>
   <img alt="Skills 14" src="https://img.shields.io/badge/Skills-14-081431?style=flat-square">
   <a href="./LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-1F6FEB?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zenstory-ai/oh-story/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/GitHub%20Discussions-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://github.com/mrizzben/oh-story-english/discussions"><img alt="GitHub Discussions" src="https://img.shields.io/badge/GitHub%20Discussions-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 ## What it is
@@ -45,7 +45,7 @@ Start by **scanning the market** for trending premises, character archetypes, an
 ## Installation
 
 ```bash
-npx skills add zenstory-ai/oh-story -y -g
+npx skills add mrizzben/oh-story-english -y -g
 ```
 
 `-g` installs globally across directories; omit `-g` to install into the current directory only. **To update, run the same command again.**
@@ -53,12 +53,12 @@ npx skills add zenstory-ai/oh-story -y -g
 You can also ask your coding agent directly (works in any tool that imports GitHub repos or skills):
 
 ```
-Install this skill https://github.com/zenstory-ai/oh-story
+Install this skill https://github.com/mrizzben/oh-story-english
 ```
 
 Once installed, run `/story-setup` in your writing project root (`$story-setup` in Codex) to deploy the hooks, subagents, and references supported by your tool, **then start a fresh session**. You can also find the skills on [ClawHub](https://clawhub.ai/); published packages are listed in [ClawHub inventory](.clawhub/publish.json).
 
-> Per-agent deployment details, known limits, and install troubleshooting (Windows `ENOENT`, Antigravity `agy -p`, leftover directories) are in **[Agent deployment and troubleshooting](docs/hosts.md)**. Release history is in [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/zenstory-ai/oh-story/releases); existing projects can follow the [upgrade guide](skills/story-setup/UPGRADING.md).
+> Per-agent deployment details, known limits, and install troubleshooting (Windows `ENOENT`, Antigravity `agy -p`, leftover directories) are in **[Agent deployment and troubleshooting](docs/hosts.md)**. Release history is in [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/mrizzben/oh-story-english/releases); existing projects can follow the [upgrade guide](skills/story-setup/UPGRADING.md).
 
 ## See what it produces
 
@@ -90,9 +90,9 @@ Working from home, waiting for the client response.
 The active setup ledger and its generated view stay easy to scan:
 
 ```markdown
-| ID | Content | Planted | Planned payoff | Status | Importance |
-|---|---|---|---|---|---|
-| F1 | Unseen raw footage | 1 | 5 | planted | high |
+| ID | Content | Planted | Planned payoff | Status | Importance | Last changed |
+|---|---|---|---|---|---|---|
+| F1 | Unseen raw footage | 1 | 5 | planted | high | 1 |
 ```
 
 Before drafting a chapter, the writer gets only the state relevant to that chapter — its outline, active setups, and character snapshots — instead of the whole project history. After drafting, the changes are written back to `_tracking-state.json` and every derived tracking file is regenerated, so continuity does not vanish between sessions.
@@ -130,11 +130,11 @@ When writing a new piece, `/story-short-write` uses that report, its plot beats,
 
 ### De-AI revision
 
-`/story-deslop` first scans the manuscript for known English AI phrasing and punctuation patterns, then revises in context across three layers: expression, narrative focus, and story causality. A clean scan is a starting point; the prose still has to pass a full read. See [How to remove AI flavor from fiction](docs/how-to-remove-ai-flavor-from-web-fiction.md).
+`/story-deslop` first scans the manuscript for known English AI phrasing and punctuation patterns, then revises in context across three layers: expression, scene craft, and local AI-style causal breaks. A clean scan is a starting point; the prose still has to pass a full read. See [How to remove AI flavor from fiction](docs/how-to-remove-ai-flavor-from-web-fiction.md).
 
 ### Local workbench and cover generation
 
-Run `/story` `dashboard` (in Codex: `$story dashboard`) to open the local web workbench for browsing the deconstruction library and book projects, with search, Markdown preview, conflict-safe editing, restored reading position, one-click jumps between chapter prose and outline (including range outlines), a draggable split divider, and light/dark themes. The server only listens on `127.0.0.1`; no manuscript is uploaded.
+Run `/story` `dashboard` (in Codex: `$story dashboard`) to open the local web workbench for browsing the deconstruction library and book projects, with search, Markdown preview, conflict-safe editing, restored reading position, one-click jumps between chapter prose and outline (including range outlines), a draggable sidebar divider, and light/dark themes. The server only listens on `127.0.0.1`; no manuscript is uploaded.
 
 `/story-cover` produces cover prompts or images: English-market sizes (Amazon KDP 1,600×2,560 ebook / 6×9 print, Wattpad 512×800, Royal Road 300×450), English title-case typography, and genre-appropriate visual direction.
 
@@ -277,7 +277,7 @@ Oh Story is part of the [ZenStory AI](https://zenstory.ai) open-source story cre
 
 | Project | Purpose |
 | --- | --- |
-| [oh-story](https://github.com/zenstory-ai/oh-story) | Fiction-writing skill pack: market scan, deconstruction, outlines, long/short-form writing, foreshadowing tracking, de-AI revision and cover generation (this repo) |
+| [oh-story-english](https://github.com/mrizzben/oh-story-english) | English-market fiction-writing skill pack: market scan, deconstruction, outlines, long/short-form writing, foreshadowing tracking, de-AI revision and cover generation (this repo) |
 | [drama-skills](https://github.com/zenstory-ai/drama-skills) | AI short-drama and comic-drama production skills: source and benchmark breakdown, scripts, visual design, storyboards, image/video prompts, approved production and edit |
 | [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | Novel-to-game skill pack: story breakdown, gameplay and art design, code build and blind-play acceptance for web, interactive film and mini-games |
 | [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | AI video recap skills: auto shot cuts, visual reading and narration scripts, voice mixing, burned-in subtitles, and CapCut drafts |
